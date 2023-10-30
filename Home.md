@@ -41,7 +41,7 @@ heroActions: {
      */
     getHeroActionDetails,
     /**
-     * @return { Promise<{ uuid: string; name: any; }> | undefined | null } the name and uuid of the newly drawn action, returns null if an error occured
+     * @return { Promise<{ uuid: string; name: any; }> | undefined | null } null if an error occurred
      */
     drawHeroAction,
     /**
