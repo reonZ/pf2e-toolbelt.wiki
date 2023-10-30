@@ -24,6 +24,12 @@ heroActions: {
      */
     removeHeroActions,
     /**
+     * manually give Hero Actions to an actor
+     * NOTE: should be put into a script macro
+     * @param { Actor } actor
+     */
+    giveHeroActions,
+    /**
      * @param { CharacterPF2e } actor
      * @returns { { uuid: string; name: string; }[] } the list of hero actions on this character
      */
@@ -78,6 +84,15 @@ heroActions: {
      * - the default `Hero Point Deck` from the compendium
      */
     getDeckTable,
+    /**
+     * will generate a chat message with a label and a list of links
+     * @param { object } options
+     * @param { Actor } options.actor
+     * @param { { uuid: string; name: string; }[] } options.actions
+     * @param { string | (nb => string) } options.label nb is the number of actions
+     * @param { boolean } [options.secret] if the message should be private when the `Private Draw` setting is enabled
+     */
+    createChatMessage,
 }
 ```
 
