@@ -41,7 +41,7 @@ heroActions: {
      */
     getHeroActionDetails,
     /**
-     * @return { Promise<{ uuid: string; name: any; }> | undefined | null } null if an error occurred
+     * @return { Promise<{ uuid: string; name: any; } | undefined | null> } null if an error occurred
      */
     drawHeroAction,
     /**
