@@ -12,4 +12,4 @@ You can merge more than two messages together. Merged messages can be split back
 
 ## Enabled 👤
 
-Enables the feature in your world
+Enables the feature for you.
