@@ -2,7 +2,9 @@ Offers the ability to toggle between the regular and an alternate version of the
 
 ![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/spellsSummary/summary.jpg)
 
-When hovering over a spell category, the name of the spellcasting entry and its DC value will be revealed..
+When hovering over a spell category, the name of the spellcasting entry and its DC value will be revealed.
+
+NOTE: The alternate tab doesn't allow to prepare or edit spells.
 
 # Settings
 
