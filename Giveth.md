@@ -2,7 +2,7 @@ This feature allows players to trade items with other player-owned actors in the
 
 NOTE: This feature requires a GM to be online to function
 
-NOTE: due to system limitations, only a drag & drop onto a token will work, and not onto another actor's sheet.
+NOTE: Due to system limitations, only a drag & drop onto a token will work, and not onto another actor's sheet.
 
 # Enabled 🌎
 
