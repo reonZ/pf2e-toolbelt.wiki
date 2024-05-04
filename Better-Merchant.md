@@ -23,3 +23,9 @@ In the `Buy Filters` columns, you decide which items can be bought by the mercha
 - When an item is bought, the appropriate purses will be drained from their gold count.
 
 NOTE: Filters are checked from top to bottom, if a filter has enough gold to buy the items at its own ratio (taking into account the gold availability of `Default Buy` if necessary), then the feature will stop the checks and use that filter, if the search reaches the end of the list and no filter could satisfy the transaction (not even the `Default Buy`), then the trade will be rejected by the merchant.
+
+# Settings
+
+## Enabled 🌎 🔃
+
+Enables the feature in your world.
