@@ -1,4 +1,4 @@
-This feature allows you to merge a damage message with another one that precedes it.
+This feature allows you to merge a damage message with another one that precedes it. It will merge damages of the same type together for the purpose of `Immunities/Weaknesses/Resistances`.
 
 ![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/mergeDamages/merged.webp)
 
