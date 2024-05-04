@@ -1,14 +1,12 @@
-Adds new functionalities the the system's merchant.
-
-# New options are added the the actor sidebar
+Adds new functionalities the the system's merchant. The feature prevents golds from sells from being added to the merchant's inventory. It also color code the price of the items based on their ratio.
 
 ![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/betterMerchant/extra.webp)
 
-## From Browser
+# From Browser
 
 Opens a modified version of the system compendium browser and let you filter and select items to add directly to the merchant.
 
-## Item Filters
+# Item Filters
 
 ![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/betterMerchant/filters.webp)
 
@@ -23,6 +21,16 @@ In the `Buy Filters` columns, you decide which items can be bought by the mercha
 - When an item is bought, the appropriate purses will be drained from their gold count.
 
 NOTE: Filters are checked from top to bottom, if a filter has enough gold to buy the items at its own ratio (taking into account the gold availability of `Default Buy` if necessary), then the feature will stop the checks and use that filter, if the search reaches the end of the list and no filter could satisfy the transaction (not even the `Default Buy`), then the trade will be rejected by the merchant.
+
+# Infinite Stocks
+
+The merchant will have an infinite stock of each item in its inventory (technically `9999` or each)
+
+![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/betterMerchant/sheet.webp)
+
+The quantity cell of each item, the total wealth and the the total bulk of the sheet will be replaced by `∞`.
+
+NOTE: Due to a "limitation/bug" of the system, opening an item sheet and closing it saves its data even if nothing has changed. While the module doesn't permanently modify an item's quantity, opening the item sheet of a temporarily modified item in the merchant's inventory and closing it will sadly make that change permanent.
 
 # Settings
 
