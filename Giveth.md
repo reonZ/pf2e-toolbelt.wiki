@@ -4,10 +4,12 @@ NOTE: This feature requires a GM to be online to function
 
 NOTE: Due to system limitations, only a drag & drop onto a token will work, and not onto another actor's sheet.
 
-# Enabled 🌎
+# Settings
+
+## Enabled 🌎
 
 Enables the feature in your world.
 
-# Send Message to Chat 🌎 ✅
+## Send Message to Chat 🌎 ✅
 
 When an item is given to another actor, a chat message will be generated.
