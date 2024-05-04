@@ -8,3 +8,11 @@ A variant the the `Automatic Bonus Progression` variant. It will automatically a
 NOTE: The module will automatically disable the system `Automatic Bonus Progression` variant rule to function properly when this feature is enabled.
 
 # Settings
+
+## Enabled 🌎 🔃
+
+Enables the feature in your world.
+
+## Force Update 🌎
+
+When enabled, the runes will always be updated based on actor level. When disabled only the runes that are currently at a lower value than what they should be for that level will be upgraded.
