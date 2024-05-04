@@ -1,0 +1,27 @@
+This feature integrates and automates the `Hero Deck` actions into the PF2e system character sheet.
+
+![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/heroActions/actions.webp)
+
+The UI added to the sheet will let you inspect, draw, discard, use, send-to-chat and trade hero actions with a single click.
+
+# Variants
+
+## Regular Variant
+
+This variant forces characters to have a single hero action per hero point:
+- if they have more points than actions, they will be asked to `draw` as many actions as needed to reach their hero points value.
+- if they have more actions than points, they will be required to `discard` the excess of actions they currently have.
+
+## Count Variant
+
+Instead of having one action per point, the character will draw a set of # actions at once and will be able to use any of them as long as they have the hero point available for it. No discard will be required and actions cannot be drawn individually.
+
+# Trade
+
+![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/heroActions/trade.webp)
+
+A character can request trade a hero action with another character, the other character can accept or reject the trade as they see fit.
+
+![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/heroActions/request.webp)
+
+NOTE: If the `Private Draw` setting is enabled, the trades will be blind, the character requesting the trade will not be able to pick which action they want in return and the other character will not see which one is offered to them.
