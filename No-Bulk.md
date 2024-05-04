@@ -4,7 +4,7 @@ Want stuff to weight nothing ?
 
 ## No Dropped Bulk 🌎 🔃
 
-This will make `dropped` items weightless despite them still being in a actor's inventory.
+This will make `dropped` items weightless despite them still being in an actor's inventory.
 
 ## Weightless Coins 🌎 🔃
 
