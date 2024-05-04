@@ -25,3 +25,27 @@ A character can request trade a hero action with another character, the other ch
 ![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/heroActions/request.webp)
 
 NOTE: If the `Private Draw` setting is enabled, the trades will be blind, the character requesting the trade will not be able to pick which action they want in return and the other character will not see which one is offered to them.
+
+# Settings
+
+## Enabled 🌎
+
+Enables the feature in your world
+
+## Table UUID 🌎
+
+The module allows you to use your own table of hero actions instead of the one provided by paizo, in that case, you need to tell the module which one it is by providing its UUID, To get the UUID of a table (in a compendium or in the `Rollable Tables` directory), simply open the table and Right-Click on 📔 next to its name.
+
+## Hero Set Variant 🌎
+
+If 0, characters can only have one hero action per hero point. Otherwise, the number of hero actions will be dissociated from the number of hero points available and characters will redraw hero actions in set.
+
+## Allow Trade 🌎 ✅
+
+Allows characters to trade hero actions with each others
+
+## Private Draw 🌎
+
+Make the message generated when drawing hero actions private instead. If enabled, trades will be blind to all participants.
+
+
