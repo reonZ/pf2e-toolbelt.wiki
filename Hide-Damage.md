@@ -1,4 +1,4 @@
-This feature let you hide the value of a damage roll message. It will merge damage of the same type together for the purpose of `Immunities/Weaknesses/Resistances`.
+This feature lets you hide the value of a damage roll message.
 
 ![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/hideDamage/gm.webp)
 ![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/hideDamage/player.webp)
