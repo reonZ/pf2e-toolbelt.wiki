@@ -37,3 +37,27 @@ NOTE: Due to a "limitation/bug" of the system, opening an item sheet and closing
 ## Enabled 🌎 🔃
 
 Enables the feature in your world.
+
+# API
+
+```javascript
+/* 
+ * retrieves the api object for this feature
+ */
+game.modules.get("pf2e-toolbelt")?.api.betterMerchant
+```
+```javascript
+/* 
+ * checks if an item matches the partial equipment browser filter provided
+ */
+compareItemWithFilter: (item: PhysicalItemPF2e, filter: Partial<EquipmentFilters>) => boolean
+```
+```javascript
+/* 
+ * runs the filters checks for the provided item
+ */
+testItem: (actor: LootPF2e, item: PhysicalItemPF2e, type: "buy" | "sell", quantity?: number) => {
+    price: CoinsPF2e;
+    filter: ExtractedFilter<ItemFilterBase>;
+} | undefined
+```
