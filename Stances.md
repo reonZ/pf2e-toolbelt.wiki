@@ -31,7 +31,8 @@ canUseStances: (actor: CharacterPF2e) => boolean
 ```
 ```javascript
 /*
- *
+ * get the list of stances on this character
+ * effectID is only provided if the stance effect is currently active on the character
  */
  getStances: (actor: CharacterPF2e) => {
     name: string;
@@ -46,7 +47,14 @@ canUseStances: (actor: CharacterPF2e) => boolean
 ```
 ```javascript
 /*
- *
+ * is the "item" a proper stance feat
  */
-
+isValidStance: (stance: ItemPF2e) => stance is FeatPF2e<ActorPF2e>
+```
+```javascript
+/*
+ * toggle the stance on this character, removing any other stance effect in the process
+ * force will bypass the combat restriction of stances
+ */
+toggleStance: (actor: CharacterPF2e, effectUUID: string, force?: boolean) => Promise<void>
 ```
