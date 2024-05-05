@@ -58,6 +58,6 @@ compareItemWithFilter: (item: PhysicalItemPF2e, filter: Partial<EquipmentFilters
  */
 testItem: (actor: LootPF2e, item: PhysicalItemPF2e, type: "buy" | "sell", quantity?: number) => {
     price: CoinsPF2e;
-    filter: ExtractedFilter<ItemFilter>;
+    filter: ExtractedFilter;
 } | undefined
 ```
