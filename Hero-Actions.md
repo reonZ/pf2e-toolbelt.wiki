@@ -49,6 +49,18 @@ Allows characters to trade hero actions with each others
 
 Make the message generated when drawing hero actions private instead. If enabled, trades will be blind to all participants.
 
+# Macros
+
+you can create script macros yourself using the exposed API of this feature
+
+## Give Hero Actions
+
+```javascript
+const selected = actor ?? character
+if (!selected) return
+game.modules.get("pf2e-toolbelt")?.api.heroActions.giveHeroActions(selected )
+```
+
 # API
 
 ```javascript
@@ -71,6 +83,49 @@ discardHeroActions: (actor: CharacterPF2e, uuids: string[] | string) => void
 ```
 ```javascript
 /*
+ * draw and return a hero action
+ * returns null when an error with the table occured
+ */
+drawHeroAction: () => Promise<{ uuid: string; name: string | undefined; } | null | undefined>
+```
+```javascript
+/*
+ * draw the hero actions for this character
+ */
+drawHeroActions: (actor: CharacterPF2e) => Promise<void>
+```
+```javascript
+/*
+ * returns the hero actions table that is used by the module
+ */
+getDeckTable: () => Promise<RollTable | undefined>
+```
+```javascript
+/*
+ * returns the name and description of this action
+ */
+getHeroActionDetails: (uuid: string) => Promise<{ name: string; description: string } | undefined>
+```
+```javascript
+/*
+ * gets the list of hero action on this character
+ */
+getHeroActions: (actor: CharacterPF2e) => { uuid: string; name?: string | undefined }[]
+```
+```javascript
+/*
+ * opens a menu to give hero actions to this character
+ */
+giveHeroActions: (actor: CharacterPF2e) => Promise<null | undefined>
+```
+```javascript
+/*
+ *
+ */
+
+```
+```javascript
+/*
  *
  */
 
@@ -87,3 +142,5 @@ discardHeroActions: (actor: CharacterPF2e, uuids: string[] | string) => void
  */
 
 ```
+
+
