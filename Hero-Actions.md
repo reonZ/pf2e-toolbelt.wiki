@@ -49,4 +49,41 @@ Allows characters to trade hero actions with each others
 
 Make the message generated when drawing hero actions private instead. If enabled, trades will be blind to all participants.
 
+# API
 
+```javascript
+/*
+ * retrieve the api object for this feature
+ */
+game.modules.get("pf2e-toolbelt")?.api.heroActions
+```
+```javascript
+/*
+ * can characters trade actions with each others
+ */
+canTrade: () => boolean
+```
+```javascript
+/*
+ * discard those hero actions from the character
+ */
+discardHeroActions: (actor: CharacterPF2e, uuids: string[] | string) => void
+```
+```javascript
+/*
+ *
+ */
+
+```
+```javascript
+/*
+ *
+ */
+
+```
+```javascript
+/*
+ *
+ */
+
+```
