@@ -136,21 +136,25 @@ removeHeroActions: () => Promise<void>
 ```
 ```javascript
 /*
- *
+ * sends a character's hero action description to chat
  */
-
+sendActionToChat: (actor: CharacterPF2e, uuid: string) => Promise<void>
 ```
 ```javascript
 /*
- *
+ * make the specified character initiate a trade
  */
-
+tradeHeroAction: (actor: CharacterPF2e) => Promise<void>
 ```
 ```javascript
 /*
- *
+ * does this work uses the action count variant
  */
-
+usesCountVariant: () => boolean
 ```
-
-
+```javascript
+/*
+ * make the provided character use the specified hero action
+ */
+useHeroAction: (actor: CharacterPF2e, uuid: string) => Promise<void>
+```
