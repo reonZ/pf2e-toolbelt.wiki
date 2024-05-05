@@ -8,8 +8,10 @@ NOTE: Only a GM can have access to those options.
 
 This is where you can select a master for this actor.
 - An actor cannot select a master if it is already the master of another actor.
-- Only a "linked" actor can select a master
-- Only a "linked" actor can be selected as a master
+- Only a "linked" actor can be selected as a master.
+- a master cannot also have a master.
+- a master can have multiple "linked" actors.
+- NPCs cannot use the `Skills Proficiencies` or `Weapon Runes` options.
 
 This option doesn't do anything in itself.
 
