@@ -14,3 +14,39 @@ Add toggles in the character sheet to change your stance with ease.
 ## Enabled 👤
 
 Enables the feature for you.
+
+# API
+
+```javascript
+/*
+ * retrieve the api object for this feature
+ */
+game.modules.get("pf2e-toolbelt")?.api.stances
+```
+```javascript
+/*
+ * can this character currently use stances
+ */
+canUseStances: (actor: CharacterPF2e) => boolean
+```
+```javascript
+/*
+ *
+ */
+ getStances: (actor: CharacterPF2e) => {
+    name: string;
+    itemName: string;
+    uuid: string;
+    img: string;
+    effectUUID: string;
+    effectID: string | undefined;
+    actionUUID: string;
+    actionID: string;
+}[]
+```
+```javascript
+/*
+ *
+ */
+
+```
