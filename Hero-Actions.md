@@ -55,10 +55,20 @@ you can create script macros yourself using the exposed API of this feature
 
 ## Give Hero Actions
 
+This macro will let you pick hero actions to give to a character
+
 ```javascript
 const selected = actor ?? character
 if (!selected) return
-game.modules.get("pf2e-toolbelt")?.api.heroActions.giveHeroActions(selected )
+game.modules.get("pf2e-toolbelt")?.api.heroActions.giveHeroActions(selected)
+```
+
+## Remove Hero Actions
+
+This macro will help you remove all the hero actions for selected characters
+
+```javascript
+game.modules.get("pf2e-toolbelt")?.api.heroActions.removeHeroActions()
 ```
 
 # API
@@ -120,9 +130,9 @@ giveHeroActions: (actor: CharacterPF2e) => Promise<null | undefined>
 ```
 ```javascript
 /*
- *
+ * opens a menu to discard all the actions from selected characters
  */
-
+removeHeroActions: () => Promise<void>
 ```
 ```javascript
 /*
