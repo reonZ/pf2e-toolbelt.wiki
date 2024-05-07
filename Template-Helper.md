@@ -12,5 +12,5 @@ Enables this feature for you.
 
 ## Auto Dismiss 👤
 
-Should templates be removed from the board after targeting the tokens. `Orphan Only` refers to templates that didn't originate from a spell chat message (and therefore which can't be removed by clicking on the trash icon).
+Should templates be removed from the board after targeting the tokens. `Orphan Only` refers to templates that didn't originate from a spell chat message (and therefore can't be removed by clicking on the trash icon).
 
