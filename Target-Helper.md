@@ -4,13 +4,20 @@
 
 Whenever a damage message is created, currently targeted tokens are added to it, allowing you to apply damage directly to the token's actor without having to select them.
 
-# Save Tooltip
+# Save
 
 ![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/targetHelper/tooltip.webp)
 
-If the damage originates from a spell and said spell has a save, each row will be accompanied with a way to roll/reroll the save, an exhaustive tooltip giving all the details about the save can be seen when hovering over it. The details shown in the tooltip will respect the system's metagame settings.
+If the damage message has a save, each row will be accompanied with a way to roll/reroll the save, an exhaustive tooltip giving all the details about the save can be seen when hovering over it. The details shown in the tooltip will respect the system's metagame settings.
 
 Basic saves will color the different damage buttons to make it easier to recognize which button to use. Rows will be blurred after damage is applied (or if the saves was a critical success).
+
+A GM can roll an inline save privately, in which case its result won't be shown to the players, a save can be private by:
+- Having your global roll mode set to private/blind/self at the time of rolling the save
+- Having your modifiers window roll mode set to private/blind/self
+- Holding `ctrl` while clicking on the inline save
+
+NOTE: Re-rolled saves will keep the private state of the original roll.
 
 # Roll All Saves
 
