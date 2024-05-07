@@ -11,7 +11,7 @@ This is where you can select a master for this actor.
 - Only a "linked" actor can be selected as a master.
 - a master cannot also have a master.
 - a master can have multiple "linked" actors.
-- NPCs cannot use the `Skills Proficiencies` or `Weapon Runes` options.
+- NPCs cannot use the `Skills Proficiencies`, `Hero Points` or `Weapon Runes` options.
 
 This option doesn't do anything in itself.
 
@@ -19,7 +19,7 @@ This option doesn't do anything in itself.
 
 Both actors will share their health and stamina with each others and any modification made to either actor will be reflected to the other.
 
-NOTE: The values are pulled from the master
+NOTE: The values are pulled from the master.
 
 # Turn Start/End
 
@@ -28,6 +28,12 @@ If this actor isn't in the combat tracker, it will use it's master's turn events
 # Skills Proficiencies
 
 This actor will mimic its master's skills proficiencies when they are at a higher rank that its own.
+
+# Hero Points
+
+this actor will their hero points and any modification made on either actor will be reflected to the other.
+
+NOTE: The values are pulled from the master.
 
 # Weapon Runes
 
