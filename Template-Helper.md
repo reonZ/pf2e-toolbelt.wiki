@@ -2,7 +2,7 @@ Automatically targets tokens inside templates.
 
 ![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/templateHelper/popup.webp)
 
-Whenever a template is placed/created on the board, a new popup window will show up and let you select which which tokens to target.
+Whenever a template is placed/created on the board, a new popup window will show up and let you select which tokens to target.
 
 # Settings
 
