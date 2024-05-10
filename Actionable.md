@@ -6,6 +6,8 @@ A `use` button is added to the action in the character sheet and works the same 
 
 NOTE: on execution, the character will be forwarded to the macro as the `actor` parameter and an active `token` of it if one exist.
 
+NOTE:You cannot add macros to passive actions.
+
 # Settings
 
 ## Enabled 🌎
