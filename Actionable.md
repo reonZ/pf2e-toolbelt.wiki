@@ -4,6 +4,8 @@ This feature will let users link macros to actions. Simply drag & drop a macro i
 
 A `use` button is added to the action in the character sheet and works the same way self-applied ones do, it is compatible with the `Use Button` feature.
 
+NOTE: on execution, the character will be forwarded to the macro as the `actor` parameter and an active `token` of it if one exist.
+
 # Settings
 
 ## Enabled 🌎
