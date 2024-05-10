@@ -1,4 +1,4 @@
-This feature will let users link macros to actions. Simply frag & drop a macro in the `Details` tab of an action the same way you would for a self-applied effect.
+This feature will let users link macros to actions. Simply drag & drop a macro in the `Details` tab of an action the same way you would for a self-applied effect.
 
 ![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/actionable/details.webp)
 
