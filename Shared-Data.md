@@ -31,7 +31,7 @@ This actor will mimic its master's skills proficiencies when they are at a highe
 
 # Hero Points
 
-this actor will their hero points and any modification made on either actor will be reflected to the other.
+Both actors will share their hero points and any modification made on either actor will be reflected to the other.
 
 NOTE: The values are pulled from the master.
 
