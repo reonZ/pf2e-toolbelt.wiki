@@ -17,3 +17,18 @@ Enables this feature in your world.
 ## Chat Message 👤 ✅
 
 Should using an action macro send the description of the action in chat.
+
+# API
+
+```js
+/*
+ * retrieve the api object for this feature
+ */
+game.modules.get("pf2e-toolbelt")?.api.actionable
+```
+```js
+/**
+ * Retrieve the macro of an action if it exist and no self-applied-effect is present
+ */
+getActionMacro: (item: Maybe<ItemPF2e>) => Promise<Macro | null>
+```
