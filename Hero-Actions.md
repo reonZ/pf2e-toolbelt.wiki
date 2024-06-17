@@ -148,7 +148,7 @@ tradeHeroAction: (actor: CharacterPF2e) => Promise<void>
 ```
 ```javascript
 /*
- * does this work uses the action count variant
+ * does this world use the action count variant
  */
 usesCountVariant: () => boolean
 ```
