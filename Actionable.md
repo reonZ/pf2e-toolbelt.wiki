@@ -28,7 +28,7 @@ game.modules.get("pf2e-toolbelt")?.api.actionable
 ```
 ```js
 /**
- * Retrieve the macro of an action if it exist and no self-applied-effect is present
+ * Retrieve the macro of an action if it exist and no self-applied effect is present
  */
 getActionMacro: (item: Maybe<ItemPF2e>) => Promise<Macro | null>
 ```
