@@ -1,4 +1,4 @@
-A variant the the `Automatic Bonus Progression` variant. It will automatically add the fundamental runes to weapons and armors.
+A variant of the `Automatic Bonus Progression` variant. It will automatically add the fundamental runes to weapons and armors.
 
 - Weapons/Strikes get `potency` and `striking` runes automatically at the level ABP would give their bonus equivalent.
 - Weapons/Strikes with the `alchemical` & `bomb` traits will not receive any rune.
