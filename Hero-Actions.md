@@ -1,6 +1,6 @@
 This feature integrates and automates the `Hero Deck` actions into the PF2e system character sheet.
 
-![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/heroActions/actions.webp)
+![](./images/heroActions/actions.webp)
 
 The UI added to the sheet will let you inspect, draw, discard, use, send-to-chat and trade hero actions with a single click.
 
@@ -9,8 +9,9 @@ The UI added to the sheet will let you inspect, draw, discard, use, send-to-chat
 ## Regular Variant
 
 This variant forces characters to have a single hero action per hero point:
-- if they have more points than actions, they will be asked to `draw` as many actions as needed to reach their hero points value.
-- if they have more actions than points, they will be required to `discard` the excess of actions they currently have.
+
+-   if they have more points than actions, they will be asked to `draw` as many actions as needed to reach their hero points value.
+-   if they have more actions than points, they will be required to `discard` the excess of actions they currently have.
 
 ## Count Variant
 
@@ -18,12 +19,10 @@ Instead of having one action per point, the character will draw a set of # actio
 
 # Trade
 
-![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/heroActions/trade.webp)
-![](https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/wiki/heroActions/request.webp)
+![](./images/heroActions/trade.webp)
+![](./images/heroActions/request.webp)
 
 A character can request trade a hero action with another character, the other character can accept or reject the trade as they see fit.
-
-
 
 NOTE: If the `Private Draw` setting is enabled, the trades will be blind, the character requesting the trade will not be able to pick which action they want in return and the other character will not see which one is offered to them.
 
@@ -58,9 +57,9 @@ you can create script macros yourself using the exposed API of this feature
 This macro will let you pick hero actions to give to a character
 
 ```javascript
-const selected = actor ?? character
-if (!selected) return
-game.modules.get("pf2e-toolbelt")?.api.heroActions.giveHeroActions(selected)
+const selected = actor ?? character;
+if (!selected) return;
+game.modules.get("pf2e-toolbelt")?.api.heroActions.giveHeroActions(selected);
 ```
 
 ## Remove Hero Actions
@@ -68,7 +67,7 @@ game.modules.get("pf2e-toolbelt")?.api.heroActions.giveHeroActions(selected)
 This macro will help you remove all the hero actions for selected characters
 
 ```javascript
-game.modules.get("pf2e-toolbelt")?.api.heroActions.removeHeroActions()
+game.modules.get("pf2e-toolbelt")?.api.heroActions.removeHeroActions();
 ```
 
 # API
@@ -77,20 +76,23 @@ game.modules.get("pf2e-toolbelt")?.api.heroActions.removeHeroActions()
 /*
  * retrieve the api object for this feature
  */
-game.modules.get("pf2e-toolbelt")?.api.heroActions
+game.modules.get("pf2e-toolbelt")?.api.heroActions;
 ```
+
 ```javascript
 /*
  * can characters trade actions with each others
  */
-canTrade: () => boolean
+canTrade: () => boolean;
 ```
+
 ```javascript
 /*
  * discard those hero actions from the character
  */
 discardHeroActions: (actor: CharacterPF2e, uuids: string[] | string) => void
 ```
+
 ```javascript
 /*
  * draw and return a hero action
@@ -98,60 +100,70 @@ discardHeroActions: (actor: CharacterPF2e, uuids: string[] | string) => void
  */
 drawHeroAction: () => Promise<{ uuid: string; name: string | undefined; } | null | undefined>
 ```
+
 ```javascript
 /*
  * draw the hero actions for this character
  */
 drawHeroActions: (actor: CharacterPF2e) => Promise<void>
 ```
+
 ```javascript
 /*
  * returns the hero actions table that is used by the module
  */
 getDeckTable: () => Promise<RollTable | undefined>
 ```
+
 ```javascript
 /*
  * returns the name and description of this action
  */
 getHeroActionDetails: (uuid: string) => Promise<{ name: string; description: string } | undefined>
 ```
+
 ```javascript
 /*
  * gets the list of hero action on this character
  */
 getHeroActions: (actor: CharacterPF2e) => { uuid: string; name?: string | undefined }[]
 ```
+
 ```javascript
 /*
  * opens a menu to give hero actions to this character
  */
 giveHeroActions: (actor: CharacterPF2e) => Promise<null | undefined>
 ```
+
 ```javascript
 /*
  * opens a menu to discard all the actions from selected characters
  */
 removeHeroActions: () => Promise<void>
 ```
+
 ```javascript
 /*
  * sends a character's hero action description to chat
  */
 sendActionToChat: (actor: CharacterPF2e, uuid: string) => Promise<void>
 ```
+
 ```javascript
 /*
  * make the specified character initiate a trade
  */
 tradeHeroAction: (actor: CharacterPF2e) => Promise<void>
 ```
+
 ```javascript
 /*
  * does this world use the action count variant
  */
-usesCountVariant: () => boolean
+usesCountVariant: () => boolean;
 ```
+
 ```javascript
 /*
  * make the provided character use the specified hero action
