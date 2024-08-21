@@ -51,7 +51,7 @@ canUseStances: (actor: CharacterPF2e) => boolean;
 /*
  * is the "item" a proper stance feat
  */
-isValidStance: (stance: ItemPF2e) => stance is FeatPF2e<ActorPF2e>
+isValidStance: (stance: ItemPF2e) => stance is stance is FeatPF2e | AbilityItemPF2e
 ```
 
 ```javascript
