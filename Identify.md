@@ -1,4 +1,4 @@
-Helps you manage the unidentified items from the party members' inventories. It indicates which items have already been identified in the past, if a character can use a `Recall Knowledge` for wands & scrolls or if a character has already failed to identify an item that day.
+Helps you manage the unidentified items. It indicates which items have already been identified in the past, if a character can use a `Recall Knowledge` for wands & scrolls or if a character has already failed to identify an item that day.
 
 # Item Identification Tracker
 
@@ -6,7 +6,7 @@ Helps you manage the unidentified items from the party members' inventories. It 
 
 Each item row has a series of control icons:
 
--   Open the character sheet of the item's owner
+-   Open the actor sheet of the item's owner (different icons representing different actor types)
 -   Open the item's sheet to edit it
 -   Misidentify the item (not implemented yet)
 -   Identity/mystify the item directly
@@ -38,13 +38,13 @@ The module uses the system's world clock to keep track of failed attempts and wi
 
 Clicking on the `Reset` button will remove all the ✔️ and ❌ markings
 
-# Character Sheet
+# Actor Sheet
 
-The default `Identify Item` icon in the inventory tab of the character sheet will now directly open the `Item Identification Tracker` window, the item in question will be highlighted to make it easier.
+The default `Identify Item` icon will now directly open the `Item Identification Tracker` window, the item in question will be highlighted to make it easier. If the item doesn't belong to a party member's inventory (or the party stash), it will be added to the list nonetheless until the tracker is closed.
 
 ![](./images/identify/request.webp)
 
-If the `Allow Player Request` setting is enabled, players will now have access to the `Identify Item` icon (which is normally reserved to the GMs) for unidentified items, however, instead of opening the `Item Identification Tracker` window, it will send an identification request to the GM.
+If the `Allow Player Request` setting is enabled, players will now have access to the `Identify Item` icon (which is normally reserved to the GMs) for unidentified items, however, instead of opening the `Item Identification Tracker` window, it will send an identification request to the GM. The icon will be added next to the item name in the case of actor's the player doesn't have ownership of but is still able to update (e.g. loot, party, dead NPCs)
 
 # Settings
 
@@ -58,7 +58,7 @@ Should the items in the party stash be added to the list to identify.
 
 ## 24 Hours Delay 🌎
 
-When enabled, an actor will need to wait 24h after failling to identify an item before being able to make another attempt. Otherwise it will be reset on the next day date.
+When enabled, a character will need to wait 24h after failling to identify an item before being able to make another attempt. Otherwise it will be reset on the next day date.
 
 ## Auto Identify Similar Items 🌎 ✅
 
@@ -66,7 +66,7 @@ Should similar items also be identified when using the `Automatically identify k
 
 ## Allow Player Request 🌎 ✅
 
-Should players be able to request identification of items in character owned inventories.
+Should players be able to request identification of items.
 
 # API
 
