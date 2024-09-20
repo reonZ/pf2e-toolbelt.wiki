@@ -32,11 +32,31 @@ The quantity cell of each item, the total wealth and the total bulk of the sheet
 
 NOTE: Due to a "limitation/bug" of the system, opening an item sheet and closing it saves its data even if nothing has changed. While the module doesn't permanently modify an item's quantity, opening the item sheet of a temporarily modified item in the merchant's inventory and closing it will sadly make that change permanent.
 
+# Services
+
+The GM can add simple services offered by the merchant to Character/NPC/Party actors. A service is the combination of a name, price and description that can be seen and "purchased" by players in the merchant sheet.
+
+![](./images/betterMerchant/service.webp)
+
+The GM can pick an image representing the service and set its level. A quantity can also be set to limit the amount of time the service can be used by players, a negative number represents an infinite amount of uses.
+
+![](./images/betterMerchant/sheet-services.webp)
+
+The GM has the possibility of offering the service for free (if it has a cost) and skipping the quantity part by clicking on the `Free Service` hand icon.
+
+Services can be imported and exported individually or in bundle.
+
+NOTE: Players will only see services that are `enabled` and have a quantity other than `0`.
+
 # Settings
 
 ## Enabled 🌎 🔃
 
 Enables the feature in your world.
+
+## Services Above Items 🌎 ✅
+
+Should services be displayed above the items list in the sheet.
 
 # API
 
