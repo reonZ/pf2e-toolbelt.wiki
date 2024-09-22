@@ -1,12 +1,12 @@
-This feature will let users link macros to actions. Simply drag & drop a macro in the `Details` tab of an action the same way you would for a self-applied effect.
+This feature will let users link macros to actions and spells. Simply drag & drop a macro in the `Details` tab of an action/spell sheet.
 
 ![](./images/actionable/details.webp)
 
 A `use` button is added to the action in the character sheet and works the same way self-applied ones do, it is compatible with the `Use Button` feature.
 
-NOTE: on execution, the character will be forwarded to the macro as the `actor` parameter and an active `token` of it if one exist.
+Spells will trigger the macro on `cast`.
 
-NOTE: You cannot add macros to passive actions and self-applied effects will always take priority over macros.
+NOTE: on execution, the action/spell will be forwarded to the macro as the `item` parameter.
 
 # Settings
 
