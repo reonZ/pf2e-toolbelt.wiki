@@ -5,15 +5,15 @@ This feature will let users link macros to actions and spells. Simply drag & dro
 -   A `use` button is added to the action in the character sheet and works the same way self-applied ones do, it is compatible with the `Use Button` feature.
 -   Spells will trigger the macro on `cast`, if the macro returns `false`, the spell cast will be cancelled.
 
-On execution, the action/spell will be forwarded to the macro as the `item` parameter.
-
 ## Action Macro
 
 A `use` button is added to the action in the character sheet and works the same way self-applied ones do, it is compatible with the `Use Button` feature.
 
+The actor and the action/feat will both be forwarded to the macro parameters as `actor` and `item` respectively.
+
 ## Spell Macro
 
-Spells will trigger the macro on `cast`.
+Spells will trigger the macro on `cast`. The actor and the spell will both be forwarded to the macro parameters as `actor` and `item` respectively.
 
 If the macro returns `false` or an object containing any of the following, the spell cast will be cancelled:
 
