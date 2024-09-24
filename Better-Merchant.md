@@ -36,7 +36,7 @@ NOTE: Due to a "limitation/bug" of the system, opening an item sheet and closing
 
 The GM can add simple services offered by the merchant to Character/NPC/Party actors. A service is the combination of a name, price and description that can be seen and "purchased" by players in the merchant sheet.
 
-![](./images/betterMerchant/service.webp)
+![](./images/betterMerchant/service-menu.webp)
 
 The GM can pick an image representing the service and set its level. A quantity can also be set to limit the amount of time the service can be used by players, a negative number represents an infinite amount of uses.
 
@@ -44,7 +44,23 @@ The GM can pick an image representing the service and set its level. A quantity 
 
 The GM has the possibility of offering the service for free (if it has a cost) and skipping the quantity part by clicking on the `Free Service` hand icon.
 
-Services can be imported and exported individually or in bundle.
+Services can have a macro to be executed whenever it is payed for or offered for free by the GM, the macro will have the following parameters forwarded to its scope:
+
+```js
+{
+    actor: ActorPF2e;
+    service: {
+        seller: LootPF2e;
+        name: string;
+        level: number;
+        quantity: number;
+        forceFree: boolean;
+        serviceRatio: number;
+        usedPrice: CoinsPF2e | null;
+        originalPrice: CoinsPF2e;
+    }
+}
+```
 
 NOTE: Players will only see services that are `enabled` and have a quantity other than `0`.
 
