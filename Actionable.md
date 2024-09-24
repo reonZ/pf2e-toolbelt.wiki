@@ -7,6 +7,26 @@ This feature will let users link macros to actions and spells. Simply drag & dro
 
 On execution, the action/spell will be forwarded to the macro as the `item` parameter.
 
+## Action Macro
+
+A `use` button is added to the action in the character sheet and works the same way self-applied ones do, it is compatible with the `Use Button` feature.
+
+## Spell Macro
+
+Spells will trigger the macro on `cast`.
+
+If the macro returns `false` or an object containing any of the following, the spell cast will be cancelled:
+
+```js
+{
+    skipNotification?: true;
+    customNotification?: string
+}
+```
+
+-   `skipNotification` will cancel the spell cast without any notification
+-   `customNotification` will replace the notification message
+
 # Settings
 
 ## Enabled 🌎
