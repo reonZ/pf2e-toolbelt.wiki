@@ -44,6 +44,10 @@ The GM can pick an image representing the service and set its level. A quantity 
 
 The GM has the possibility of offering the service for free (if it has a cost) and skipping the quantity part by clicking on the `Free Service` hand icon.
 
+NOTE: Players will only see services that are `enabled` and have a quantity other than `0`.
+
+## Service Macro
+
 Services can have a macro to be executed whenever it is payed for or offered for free by the GM, the macro will have the following parameters forwarded to its scope:
 
 ```js
@@ -61,8 +65,6 @@ Services can have a macro to be executed whenever it is payed for or offered for
     }
 }
 ```
-
-NOTE: Players will only see services that are `enabled` and have a quantity other than `0`.
 
 # Settings
 
