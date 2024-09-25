@@ -13,7 +13,21 @@ The actor and the action/feat will both be forwarded to the macro parameters as 
 
 ## Spell Macro
 
-Spells will trigger the macro on `cast`. The actor and the spell will both be forwarded to the macro parameters as `actor` and `item` respectively.
+Spells will trigger the macro on `cast`. The macro will be executed with the following arguments in its scope:
+
+```js
+{
+    actor: ActorPF2e,
+    item: SpellPF2e,
+    options?: {
+        slotId?: number;
+        rank?: OneToTen;
+        consume?: boolean;
+        message?: boolean;
+        rollMode?: RollMode;
+    }
+}
+```
 
 If the macro returns `false` or an object containing any of the following, the spell cast will be cancelled:
 
