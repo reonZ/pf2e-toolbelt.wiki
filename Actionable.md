@@ -19,7 +19,7 @@ Spells will trigger the macro on `cast`. The macro will be executed with the fol
 {
     actor: ActorPF2e,
     item: SpellPF2e,
-    options?: {
+    options: {
         slotId?: number;
         rank?: OneToTen;
         consume?: boolean;
