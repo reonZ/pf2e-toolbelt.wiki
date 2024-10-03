@@ -1,4 +1,4 @@
-# Extra Damage Targets
+# Damage Message
 
 ![](./images/targetHelper/targets.webp)
 
@@ -8,7 +8,7 @@ Whenever a damage message is created, currently targeted tokens are added to it,
 
 ![](./images/targetHelper/tooltip.webp)
 
-If the damage message has a save, each row will be accompanied with a way to roll/reroll the save, an exhaustive tooltip giving all the details about the save can be seen when hovering over it. The details shown in the tooltip will respect the system's metagame settings.
+If the message has a save, each row will be accompanied with a way to roll/reroll the save, an exhaustive tooltip giving all the details about the save can be seen when hovering over it. The details shown in the tooltip will respect the system's metagame settings.
 
 Basic saves will color the different damage buttons to make it easier to recognize which button to use. Rows will be blurred after damage is applied (or if the saves was a critical success).
 
@@ -20,23 +20,40 @@ A GM can roll an inline save privately, in which case its result won't be shown 
 
 NOTE: Re-rolled saves will keep the private state of the original roll.
 
-# Roll All Saves
-
-![](./images/targetHelper/rollAll.webp)
-
-The GM can right click on a message with yet to roll saves to roll all the non-player owned saves, any already rolled save will be skipped.
-
-# Damage-less Spells
+# Damage-less Spell
 
 ![](./images/targetHelper/saves.webp)
 
-Because some spells don't have damage but still have saves, those will have the extra rows directly injected in the spell message, you will be able to roll saves from there.
+Because some spells don't have damage but still have saves, those will have the extra rows directly injected in the spell message, you will be able to roll targeted saves from there.
+
+# Prompted Save Check
+
+![](./images/targetHelper/prompted.webp)
+
+Prompted messages are ones that only<sup>[[1]](#only-details)</sup> includes a save inline link, those messages [`before`] will be reformatted and contain extra rows to manage target saves [`after`].
+
+Depending on the origin of those messages, more details will be shown than normal respecting the different metagame settings and ownership rights.
+
+The system generates two types of those:
+
+-   when clicking on `Post prompt to chat` icon of a inline link
+-   when using the `Generate Check Prompt` macro
+
+<a name="only-details"><sup>[1]</sup></a> The message can actually have more than just the inline link: a flavor text or a preceding label to the link. Those are not only taken into account but also reused to generate the new layout.
+
+# Set Targets
+
+A `Set Targets` button will appear in the message for the GM or owner of the message, using it will reset the targets to the current ones. Re-adding a previous target will put its save and applied damage to the state they were before.
+
+# Roll NPC Saves
+
+A `Roll NPC Saves` button will appear in the message for the GM if the message has any non-player owned target that have yet to roll its save, using it will roll all the remaining saves for those targets.
 
 # Drag & Drop Inline Save
 
-![](./images/targetHelper/drop.webp)
+![](./images/targetHelper/drops.webp)
 
-Some non-spell damage messages are supposed to make use of a save, there is no way to directly link inline saves to inline damage for such cases but the module allows you to drag & drop any inline save onto a damage message, adding the save to the message.
+Some non-spell damage messages are supposed to make use of a save, there is no way to directly link inline saves to a message for such cases but the module allows you to drag & drop any inline save onto a damage or action (ability & feat) message, adding the save to it.
 
 -   One must be the author of the message (or a GM) to drag & drop a save onto it.
 -   A save cannot be dropped onto a message that already contains a save.
