@@ -26,11 +26,15 @@ NOTE: Re-rolled saves will keep the private state of the original roll.
 
 Because some spells don't have damage but still have saves, those will have the extra rows directly injected in the spell message, you will be able to roll targeted saves from there.
 
+If you use the regular save button of the message, the module will first try to roll the inline save for the selected tokens that are also targets to the message and have yet to roll.
+
 # Prompted Save Check
 
 ![](./images/targetHelper/prompted.webp)
 
 Prompted messages are ones that only<sup>[[1]](#only-details)</sup> includes a save inline link, those messages [`before`] will be reformatted and contain extra rows to manage target saves [`after`].
+
+If you use the big save button, the module will first try to roll the inline save for the selected tokens that are also targets to the message and have yet to roll.
 
 Depending on the origin of those messages, more details will be shown than normal respecting the different metagame settings and ownership rights.
 
