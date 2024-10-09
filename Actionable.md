@@ -2,9 +2,6 @@ This feature will let users link macros to actions and spells. Simply drag & dro
 
 ![](./images/actionable/details.webp)
 
--   A `use` button is added to the action in the character sheet and works the same way self-applied ones do, it is compatible with the `Use Button` feature.
--   Spells will trigger the macro on `cast`, if the macro returns `false`, the spell cast will be cancelled.
-
 ## Action Macro
 
 A `use` button is added to the action in the character sheet and works the same way self-applied ones do, it is compatible with the `Use Button` feature.
