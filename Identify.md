@@ -8,7 +8,6 @@ Each item row has a series of control icons:
 
 -   Open the actor sheet of the item's owner (different icons representing different actor types)
 -   Open the item's sheet to edit it
--   Misidentify the item (not implemented yet)
 -   Identity/mystify the item directly
 -   Post skill checks to chat/send item to chat
 
@@ -26,7 +25,7 @@ Consumables can have different variants, the tracker will indicate when an item 
 
 ## Update current changes and identify items
 
-[Left Click] on a cell will turn the it into a ✔️ indicating that the character succeeding in identifying that item.
+[Left Click] on a cell will turn it into a ✔️ indicating that the character succeeding in identifying that item.
 
 [Right Click] on a cell will turn it into a ❌ indicating a failure to identify.
 
