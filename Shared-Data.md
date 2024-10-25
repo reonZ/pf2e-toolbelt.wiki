@@ -21,9 +21,9 @@ Both actors will share their health and stamina with each others and any modific
 
 NOTE: The values are pulled from the master.
 
-# Turn Start/End
+# Time Events
 
-If this actor isn't in the combat tracker, it will use it's master's turn events, making conditions/effects ticking down and expiring when appropriate.
+Whenever the master's turn starts/ends, initiative changes or rest for the night, the events will also be triggered for this actor.
 
 # Skills Proficiencies
 
