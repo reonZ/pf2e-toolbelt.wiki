@@ -4,6 +4,12 @@
 
 Whenever a damage message is created, currently targeted tokens are added to it, allowing you to apply damage directly to the token's actor without having to select them.
 
+> [!NOTE]
+> You can mouse over a target row header to highlight the associated token on the board
+
+> [!NOTE]
+> You can drop foundry items (i.e. conditions, effects, equipment) on a target row header to simulate the behavior of dropping it on the token itself
+
 # Save
 
 ![](./images/targetHelper/tooltip.webp)
@@ -48,6 +54,10 @@ The system generates two types of those:
 # Set Targets
 
 A `Set Targets` button will appear in the message for the GM or owner of the message, using it will reset the targets to the current ones. Re-adding a previous target will put its save and applied damage to the state they were before.
+
+## Set Splash Targets
+
+On messages with a splash roll, an extra `Set Splash Targets` button is added, it isn't required to use it but it can be helpful for the user to make it obvious which targets should be affected by the main damage and which should be affected by the splash.
 
 # Roll NPC Saves
 

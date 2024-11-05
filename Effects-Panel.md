@@ -1,10 +1,4 @@
-![](./images/effectsPanel/panel.webp)
-
 # Settings
-
-## Condition-Sheet Icon 👤
-
-Adds the 🖊️ icon to conditions and let you edit their sheet just like the system does for other effects.
 
 ## Remove-Effect Shortcut 👤
 
