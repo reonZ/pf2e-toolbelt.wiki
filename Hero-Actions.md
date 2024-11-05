@@ -24,7 +24,8 @@ Instead of having one action per point, the character will draw a set of # actio
 
 A character can request trade a hero action with another character, the other character can accept or reject the trade as they see fit.
 
-NOTE: If the `Private Draw` setting is enabled, the trades will be blind, the character requesting the trade will not be able to pick which action they want in return and the other character will not see which one is offered to them.
+> [!NOTE]
+> If the `Private Draw` setting is enabled, the trades will be blind, the character requesting the trade will not be able to pick which action they want in return and the other character will not see which one is offered to them.
 
 # Settings
 

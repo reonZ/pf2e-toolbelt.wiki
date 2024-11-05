@@ -24,7 +24,8 @@ A GM can roll an inline save privately, in which case its result won't be shown 
 -   Having your modifiers window roll mode set to private/blind/self
 -   Holding `ctrl` while clicking on the inline save
 
-NOTE: Re-rolled saves will keep the private state of the original roll.
+> [!NOTE]
+> Re-rolled saves will keep the private state of the original roll.
 
 # Damage-less Spell
 

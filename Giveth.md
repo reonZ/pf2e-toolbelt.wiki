@@ -1,8 +1,10 @@
 This feature allows players to trade inventory items with other player-owned actors in the simplest of ways: drag & drop the item onto the actor's token on the board.
 
-NOTE: This feature requires a GM to be online to function
+> [!NOTE]
+> This feature requires a GM to be online to function
 
-NOTE: Due to system limitations, only a drag & drop onto a token will work, and not onto another actor's sheet.
+> [!NOTE]
+> Due to system limitations, only a drag & drop onto a token will work, and not onto another actor's sheet.
 
 # Settings
 

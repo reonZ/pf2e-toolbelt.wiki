@@ -2,7 +2,8 @@ This feature lets you link an actor to another one and share data with one anoth
 
 ![](./images/sharedData/config.webp)
 
-NOTE: Only a GM can have access to those options.
+> [!NOTE]
+> Only a GM can have access to those options.
 
 # Master
 
@@ -19,7 +20,8 @@ This option doesn't do anything in itself.
 
 Both actors will share their health and stamina with each others and any modification made to either actor will be reflected to the other.
 
-NOTE: The values are pulled from the master.
+> [!NOTE]
+> The values are pulled from the master.
 
 # Time Events
 
@@ -33,7 +35,8 @@ This actor will mimic its master's skills proficiencies when they are at a highe
 
 Both actors will share their hero points and any modification made on either actor will be reflected to the other.
 
-NOTE: The values are pulled from the master.
+> [!NOTE]
+> The values are pulled from the master.
 
 # Weapon Runes
 
