@@ -25,7 +25,7 @@ Consumables can have different variants, the tracker will indicate when an item 
 
 ## Update current changes and identify items
 
-[Left Click] on a cell will turn it into a ✔️ indicating that the character succeeding in identifying that item.
+[Left Click] on a cell will turn it into a ✔️ indicating the character succeeding in identifying that item.
 
 [Right Click] on a cell will turn it into a ❌ indicating a failure to identify.
 
@@ -43,7 +43,7 @@ The default `Identify Item` icon will now directly open the `Item Identification
 
 ![](./images/identify/request.webp)
 
-If the `Allow Player Request` setting is enabled, players will now have access to the `Identify Item` icon (which is normally reserved to the GMs) for unidentified items, however, instead of opening the `Item Identification Tracker` window, it will send an identification request to the GM. The icon will be added next to the item name in the case of actor's the player doesn't have ownership of but is still able to update (e.g. loot, party, dead NPCs)
+If the `Allow Player Request` setting is enabled, players will now have access to the `Identify Item` icon (which is normally reserved to the GMs) for unidentified items, however, instead of opening the `Item Identification Tracker` window, it will send an identification request to the GM. The icon will be added next to the item name for actors the player doesn't have ownership of but is still able to update (e.g. loot, party, dead NPCs)
 
 # Settings
 
