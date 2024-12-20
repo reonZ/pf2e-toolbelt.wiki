@@ -31,7 +31,7 @@ The merchant will have an infinite stock of each item in its inventory (technica
 
 The quantity cell of each item, the total wealth and the total bulk of the sheet will be replaced by `∞`.
 
-> [!NOTE]
+> [!IMPORTANT]
 > Due to a "limitation/bug" of the system, opening an item sheet and closing it saves its data even if nothing has changed. While the module doesn't permanently modify an item's quantity, opening the item sheet of a temporarily modified item in the merchant's inventory and closing it will sadly make that change permanent.
 
 # Services

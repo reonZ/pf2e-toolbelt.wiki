@@ -4,6 +4,12 @@ This feature integrates and automates the `Hero Deck` actions into the PF2e syst
 
 The UI added to the sheet will let you inspect, draw, discard, use, send-to-chat and trade hero actions with a single click.
 
+> [!IMPORTANT]
+> This feature requires a GM to be online for some of its functionalities to work.
+
+> [!NOTE]
+> If a mythic character, `Mythic Points` will be used instead of `Hero Points`.
+
 # Variants
 
 ## Regular Variant

@@ -4,11 +4,14 @@
 
 Whenever a damage message is created, currently targeted tokens are added to it, allowing you to apply damage directly to the token's actor without having to select them.
 
-> [!NOTE]
-> You can mouse over a target row header to highlight the associated token on the board
+> [!IMPORTANT]
+> This feature requires a GM to be online to function.
 
 > [!NOTE]
-> You can drop foundry items (i.e. conditions, effects, equipment) on a target row header to simulate the behavior of dropping it on the token itself
+> You can mouse over a target row header to highlight the associated token on the board.
+
+> [!NOTE]
+> You can drop foundry items (i.e. conditions, effects, equipment) on a target row header to simulate the behavior of dropping it on the token itself.
 
 # Save
 
