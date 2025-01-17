@@ -76,6 +76,34 @@ Some non-spell damage messages are supposed to make use of a save, there is no w
 -   One must be the author of the message (or a GM) to drag & drop a save onto it.
 -   A save cannot be dropped onto a message that already contains a save.
 
+# Hooks
+
+The feature calls two custom hooks when a save roll/reroll is made.
+
+```js
+// pf2e-toolbelt.rollSave
+
+type RollSaveHook = {
+    roll: Rolled<CheckRoll>,
+    message: ChatMessagePF2e,
+    target: TokenDocumentPF2e,
+    data: MessageTargetSave,
+};
+```
+
+```js
+// pf2e-toolbelt.rerollSave
+
+type RerollSaveHook = {
+    oldRoll: Rolled<CheckRoll>,
+    newRoll: Rolled<CheckRoll>,
+    keptRoll: Rolled<CheckRoll>,
+    message: ChatMessagePF2e,
+    target: TokenDocumentPF2e,
+    data: MessageTargetSave,
+};
+```
+
 # Settings
 
 ## Enabled 🌎 🔃
