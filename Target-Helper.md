@@ -86,6 +86,7 @@ The feature calls two custom hooks when a save roll/reroll is made.
 type RollSaveHook = {
     roll: Rolled<CheckRoll>,
     message: ChatMessagePF2e,
+    rollMessage: ChatMessagePF2e,
     target: TokenDocumentPF2e,
     data: MessageTargetSave,
 };
