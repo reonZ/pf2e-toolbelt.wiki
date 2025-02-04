@@ -11,7 +11,7 @@ Whenever a damage message is created, currently targeted tokens are added to it,
 > You can mouse over a target row header to highlight the associated token on the board.
 
 > [!NOTE]
-> You can drop foundry items (i.e. conditions, effects, equipment) on a target row header to simulate the behavior of dropping it on the token itself.
+> You can drop foundry items (i.e. conditions, effects, equipment) on a target row header to simulate the behavior of dropping it on the token itself. You can also [Click] on the header to select the token and `[Double Click]` to open its sheet.
 
 # Save
 

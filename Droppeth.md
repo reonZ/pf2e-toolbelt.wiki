@@ -31,6 +31,12 @@ Should the dropped item emit light.
 
 When items are dropped from an actor, a chat message will be generated.
 
+# Keybinds
+
+## Droppeth Modifier
+
+Let you remap the key that needs to be held during the drag & drop of an item to drop it on the ground.
+
 # API
 
 ```javascript
