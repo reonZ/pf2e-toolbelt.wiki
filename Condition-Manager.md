@@ -3,7 +3,7 @@ Simple feature that turns a regular system condition into a `Effect + Condition`
 ![](./images/conditionManager/manage.webp)
 
 > [!WARNING]
-> Because of how the system handles the `dying` condition (adding four conditions separately), you should not use this feature with it. There is no way to prevent its use from the module side sadly.
+> Because of how the system handles the `dying` & `unconcious` conditions (adding multiple conditions separately), you should not use this feature with it. There is no way to prevent its use from the module side sadly.
 
 > [!NOTE]
 > The effect doesn't show up on the token to avoid duplication of icons.
