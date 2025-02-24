@@ -5,6 +5,9 @@ This feature tracks rolls in your world and offers an interface to see their sta
 > [!NOTE]
 > You can select more than one user/actor using the `[Shift]` key.
 
+> [!IMPORTANT]
+> The module won't record anything when a single user is logged in unless you enable the debug mode `CONFIG.debug.modules = true`
+
 # Filters
 
 The feature offers a set of filters to see statistics based on roll types or time.
