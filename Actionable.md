@@ -44,10 +44,6 @@ If the macro returns `false` or an object containing any of the following, the s
 
 Enables this feature in your world.
 
-## Chat Message 👤 ✅
-
-Should using an action macro send the description of the action in chat.
-
 # API
 
 ```js
