@@ -5,6 +5,9 @@ Simple feature that turns a regular system condition into a `Effect + Condition`
 > [!WARNING]
 > Because of how the system handles the `dying` & `unconcious` conditions (adding multiple conditions separately), you should not use this feature with it. There is no way to prevent its use from the module side sadly.
 
+> [!IMPORTANT]
+> Users must set up the keybind used to open the condition manager when adding a condition. The keybind must be held before starting to drag a condition.
+
 > [!NOTE]
 > The effect doesn't show up on the token to avoid duplication of icons.
 
