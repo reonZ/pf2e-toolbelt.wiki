@@ -91,7 +91,6 @@ The use button for self-applied effect will automatically apply the effect.
 # API
 
 ```js
-
 game.toolbelt?.api.actionable = {
     /** Return null if the action has a self-applied effect or is a crafting action */
     getActionMacro: (action: AbilityItemPF2e | FeatPF2e) => Promise<Maybe<MacroPF2e>>,

@@ -1,106 +1,100 @@
-Adds new functionalities the the system's merchant. The feature prevents golds from sells from being added to the merchant's inventory. It also color code the price of the items based on their ratio.
+This tool add new functionalities the the system merchant actor
 
-![](./images/betterMerchant/extra.webp)
+![](./images/betterMerchant/overview.webp)
+
+# Buy Item Button
+
+A new `Buy Item` button is added to each merchant item to directly engage in a buy trade without having to drag & drop the item onto another actor's token/sheet.
 
 # From Browser
 
-Opens a modified version of the system compendium browser and let you filter and select items to add directly to the merchant.
+This feature lets you use the compendium browser to filter the items you would like to add to the merchant, once the filters setup, click on the new `Add To Merchant` button found in the header. A new window will all the filtered items will show up where you can select up to 100 of to instantly add to the merchant.
 
-# Item Filters
+# Setup Filters
 
 ![](./images/betterMerchant/filters.webp)
 
-A menu where you can setup different ratio values associated with filters. When adding a new filter (clicking on the `+` buttons), a modified version of the system compendium browser will open and let you create it.
+A menu where you can setup filters for items/services and their associated price ratio.
 
-In the `Sell Filters` column, you decide which items can be sold by the merchant and at which price, the `Gold Purse` field is just there to keep track of the amount of gold each filter made from selling items. The `Default Sell` purse is always credited the golds from a sell, event from another filter.
+Item filters are created using the the system compendium browser and clicking on the new `Create Filter` button found in the application header. Service filters on the other hand are represented by a minimum level value and an eventual single tag string.
 
-In the `Buy Filters` columns, you decide which items can be bought by the merchant and at which price, it works differently than the sell column.
+Enabled filters are checked from top to bottom until one matches the item/service. Its price ratio is then used for the transaction.
 
--   The gold purse is the amount of gold a filter can spend to buy items (at that filter's ratio); The merchant has an infinite amount of gold to spend if a gold purse field is left empty.
--   The `Use Default Purse` option forces the filter to also use the `Default Buy` purse on top of its own, which means that if the filter purse has enough gold to spend (or infinite) but the `Default Buy` purse doesn't, the filter will not be able to be used to buy items.
--   When an item is bought, the appropriate purses will be drained from their gold count.
+If the end of the list is reached without any matching filter, then the merchant will reject the transaction which means that you can have merchant unwilling to buy/sell some type or even all items/services if you wish.
+
+The `Sell Filters` column represents the items the merchant is willing to sell to the players.
+
+The `Buy Filters` columns represents the items the merchant is willing to buy from the players. If any `Treasure` item reaches the `Default` filter, it will automatically bought for its full price instead of using the filter price ratio.
+
+The `Service Filters` columns represents the services the merchant is will to provide to he players.
 
 > [!NOTE]
-> Filters are checked from top to bottom, if a filter has enough gold to buy the items at its own ratio (taking into account the gold availability of `Default Buy` if necessary), then the feature will stop the checks and use that filter, if the search reaches the end of the list and no filter could satisfy the transaction (not even the `Default Buy`), then the trade will be rejected by the merchant.
+> The price of items/services in the merchant's inventory will be colored in green/red if it is cheaper or more expensive respectively due to a filter affecting them.
 
 # Infinite Stocks
 
-The merchant will have an infinite stock of each item in its inventory (technically `9999` or each)
-
-![](./images/betterMerchant/sheet.webp)
-
-The quantity cell of each item, the total wealth and the total bulk of the sheet will be replaced by `∞`.
-
-> [!IMPORTANT]
-> Due to a "limitation/bug" of the system, opening an item sheet and closing it saves its data even if nothing has changed. While the module doesn't permanently modify an item's quantity, opening the item sheet of a temporarily modified item in the merchant's inventory and closing it will sadly make that change permanent.
+When enabled, the merchant will have virtually an infinite stock of each item in its inventory. The `Total Bulk`, `Total Wealth` and items `Quantity` values in the sheet will be replaced by the `∞` symbol.
 
 # Services
 
-The GM can add simple services offered by the merchant to Character/NPC/Party actors. A service is the combination of a name, price and description that can be seen and "purchased" by players in the merchant sheet.
+The GM can create simple services that the merchant will provide to the players. A service is the combination of a name and description.
 
-![](./images/betterMerchant/service-menu.webp)
+![](./images/betterMerchant/service.webp)
 
-The GM can pick an image representing the service and set its level. A quantity can also be set to limit the amount of time the service can be used by players, a negative number represents an infinite amount of uses.
-
-![](./images/betterMerchant/sheet-services.webp)
-
-The GM has the possibility of offering the service for free (if it has a cost) and skipping the quantity part by clicking on the `Free Service` hand icon.
+A service can also have a custom image, a price, a quantity, a macro to be executed as well as tags and a level used by the service filters.
 
 > [!NOTE]
-> Players will only see services that are `enabled` and have a quantity other than `0`.
+> A quantity of `-1` (default) means the merchant will offer the service without limit
+
+The GM has the possibility of offering the service to the players, this will not reduce its quantity value nor request any exchange of currency.
+
+> [!NOTE]
+> A disabled service while not displayed to the players can still be offered to them by the GM.
 
 ## Service Macro
 
-Services can have a macro to be executed whenever it is payed for or offered for free by the GM, the macro will have the following parameters forwarded to its scope:
+Services can have a macro that will be executed whenever it is purchased or offered for free by the GM.
+
+The service buyer is forwarded to the macro as the `actor` parameter as well as an extra `service` parameter containing the following:
 
 ```js
 {
-    actor: ActorPF2e;
-    service: {
-        seller: LootPF2e;
-        name: string;
-        level: number;
-        quantity: number;
-        forceFree: boolean;
-        serviceRatio: number;
-        usedPrice: CoinsPF2e | null;
-        originalPrice: CoinsPF2e;
-    }
+    /** if it was offered for free by the GM */
+    forceFree: boolean;
+    level: number;
+    name: string;
+    /** price before filter ratio was applied */
+    originalPrice: CoinsPF2e;
+    quantity: number;
+    /** the merchant */
+    seller: LootPF2e;
+    serviceRatio: number | null;
+    /** price after filter ratio was applied */
+    usedPrice: CoinsPF2e | null;
 }
 ```
 
 # Settings
 
-## Enabled 🌎 🔃
+## Enabled 🌎
 
-Enables the feature in your world.
-
-## Services Above Items 🌎 ✅
-
-Should services be displayed above the items list in the sheet.
+Add custom functionalities to the default system merchant.
 
 # API
 
 ```javascript
-/*
- * retrieves the api object for this feature
- */
-game.modules.get("pf2e-toolbelt")?.api.betterMerchant;
+game.toolbelt?.api.betterMerchant = {
+    /**
+     * run the merchant buy filters against the list of items provided
+     * returns a new list containing the items the merchant is willing to buy and at which price
+     */
+    testItemsForMerchant: (merchant: ActorPF2e, items: ItemPF2e[]) => TestItemData[],
+}
 ```
 
-```javascript
-/*
- * checks if an item matches the partial equipment browser filter provided
- */
-compareItemWithFilter: (item: PhysicalItemPF2e, filter: Partial<EquipmentFilters>) => boolean;
-```
-
-```javascript
-/*
- * runs the filters checks for the provided item
- */
-testItem: (actor: LootPF2e, item: PhysicalItemPF2e, type: "buy" | "sell", quantity?: number) => {
-    price: CoinsPF2e;
-    filter: ExtractedFilter;
-} | undefined
+```js
+type TestItemData = {
+    buyPrice: CoinsPF2e,
+    item: PhysicalItemPF2e,
+};
 ```
