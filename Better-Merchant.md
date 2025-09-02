@@ -2,6 +2,9 @@ This tool add new functionalities the the system merchant actor
 
 ![](./images/betterMerchant/overview.webp)
 
+> [!IMPORTANT]
+> This tool requires a GM to be online to function.
+
 # Buy Item Button
 
 A new `Buy Item` button is added to each merchant item to directly engage in a buy trade without having to drag & drop the item onto another actor's token/sheet.
