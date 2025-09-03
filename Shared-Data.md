@@ -16,7 +16,7 @@ Select a master with whom this actor will share data.
 -   A master can share data with multiple actors.
 
 > [!IMPORTANT]
-> If a unlinked actor is chosen as master, the world actor will be used.
+> If an unlinked actor is chosen as master, the world actor will be used.
 
 > [!NOTE]
 > This option doesn't do anything in itself.
