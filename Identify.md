@@ -8,14 +8,9 @@ Each item row has a series of control icons:
 
 -   Open the actor sheet of the item's owner (different icons representing different actor types)
 -   Open the item's sheet to edit it
+-   ~~Misidentify the item~~
 -   Identity/mystify the item directly
 -   Post skill checks to chat/send item to chat
-
-To open the tracker window directly, your best solution is to create a script macro with the following
-
-```js
-game.modules.get("pf2e-toolbelt")?.api.identify.openTracker();
-```
 
 ## Automatically identify known items
 
@@ -25,9 +20,9 @@ Consumables can have different variants, the tracker will indicate when an item 
 
 ## Update current changes and identify items
 
-[Left Click] on a cell will turn it into a ✔️ indicating the character succeeding in identifying that item.
+`[Left Click]` on a cell will turn it into a ✔️ indicating the character succeeding in identifying that item.
 
-[Right Click] on a cell will turn it into a ❌ indicating a failure to identify.
+`[Right Click]` on a cell will turn it into a ❌ indicating a failure to identify.
 
 Once those established, you can click on the `Update` button to validate the changes, the items marked by a ✔️ will automatically be identified while the actors marked by a ❌ will be unable to attempt another identification for that item until the next day.
 
@@ -43,25 +38,24 @@ The default `Identify Item` icon will now directly open the `Item Identification
 
 ![](./images/identify/request.webp)
 
-If the `Allow Player Request` setting is enabled, players will now have access to the `Identify Item` icon (which is normally reserved to the GMs) for unidentified items, however, instead of opening the `Item Identification Tracker` window, it will send an identification request to the GM. The icon will be added next to the item name for actors the player doesn't have ownership of but is still able to update (e.g. loot, party, dead NPCs)
+If the `Allow Player Request` setting is enabled, players will now have access to the `Identify Item` icon (which is normally reserved to the GMs) for unidentified items, however, instead of opening the `Item Identification Tracker` window, it will send an identification request to the GM.
+
+> [!NOTE]
+> The `Identify Item` icon will be added next to the item name when there is no items controls section in the item row (i.e. non owned `Loot` actor)
 
 # Settings
 
 ## Enabled 🌎
 
-Enables the feature in your world.
-
-## Add Party Stash 🌎 ✅
-
-Should the items in the party stash be added to the list to identify.
+Will help you manage unidentified items in your world and keep track of which items are identified.
 
 ## 24 Hours Delay 🌎
 
-When enabled, a character will need to wait 24h after failling to identify an item before being able to make another attempt. Otherwise it will be reset on the next day date.
+When enabled, a character will need to wait 24h after failing to identify an item before being able to make another attempt. Otherwise it will be reset on the next day date.
 
 ## Auto Identify Similar Items 🌎 ✅
 
-Should similar items also be identified when using the `Automatically identify known items` option.
+Should "similar" items also be identified when using the `Automatically identify known items` option.
 
 ## Allow Player Request 🌎 ✅
 
@@ -69,24 +63,14 @@ Should players be able to request identification of items.
 
 # API
 
-```javascript
-/*
- * retrieve the api object for this feature
- */
-game.modules.get("pf2e-toolbelt")?.api.identify;
-```
-
-```javascript
-/*
- * opens the tracker window or bring in to the front if it already exists
- * if a valid item is provided, it will be added to the highlighted list
- */
-openTracker: (item?: ItemPF2e) => void;
-```
-
-```javascript
-/*
- * sends an identification request to the gm
- */
-requestIdentify: (item: ItemPF2e, skipNotify?: boolean) => void
+```js
+game.toolbelt?.api.identify = {
+    /** open the identification application if you are a GM */
+    openTracker: (item?: ItemPF2e) => void,
+    /**
+     * sends an identification request to the GM for that item
+     * @param skipNotify do not display a request notification back to the user
+     */
+    requestIdentify: (item: ItemPF2e, skipNotify?: boolean) => void,
+}
 ```

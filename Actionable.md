@@ -82,11 +82,11 @@ Adds a way to link a macro to spells.
 
 ## Use Consumable 👤
 
-Will add an extra 'use' button for consumables and generate a custom message when used
+Will add an extra `use` button for consumables and generate a custom message when used
 
 ## Auto Self-Applied 👤
 
-The use button for self-applied effect will automatically apply the effect.
+The `use` button for self-applied effect will automatically apply the effect.
 
 # API
 

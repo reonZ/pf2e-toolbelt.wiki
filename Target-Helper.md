@@ -1,52 +1,92 @@
-# Damage Message
-
-![](./images/targetHelper/targets.webp)
-
-Whenever a damage message is created, currently targeted tokens are added to it, allowing you to apply damage directly to the token's actor without having to select them.
+This tool add target rows to different messages to handle inline save rolls and damage applications directly to the targets.
 
 > [!IMPORTANT]
-> This feature requires a GM to be online to function.
+> This tool requires a GM to be online to function.
 
 > [!NOTE]
-> You can mouse over a target row header to highlight the associated token on the board.
+> You can drop foundry items (i.e. conditions, effects, equipment) on a target row header to simulate the behavior of dropping it on the token itself.
 
 > [!NOTE]
-> You can drop foundry items (i.e. conditions, effects, equipment) on a target row header to simulate the behavior of dropping it on the token itself. You can also [Click] on the header to select the token and `[Double Click]` to open its sheet.
+> You can also [Click] on a target header to select the token and `[Double Click]` to open its sheet. Hovering over it will highlight the associated token in the scene.
 
-# Save
+> [!NOTE]
+> A `Set Target` button is added to the message to add all the currently targeted tokens as targets for the message, this replace any target existing in the message. Any save rolled or damage already applied will remain in the message.
+
+## Saves
+
+![](./images/targetHelper/save-rows.webp)
+
+When a message contains a save check, target rows are added to it allowing the users to roll the saves by simply clicking on the button without generating an extra message in the chat.
 
 ![](./images/targetHelper/tooltip.webp)
 
-If the message has a save, each row will be accompanied with a way to roll/reroll the save, an exhaustive tooltip giving all the details about the save can be seen when hovering over it. The details shown in the tooltip will respect the system's metagame settings.
-
-Basic saves will color the different damage buttons to make it easier to recognize which button to use. Rows will be blurred after damage is applied (or if the saves was a critical success).
-
-A GM can roll an inline save privately, in which case its result won't be shown to the players, a save can be private by:
-
--   Having your global roll mode set to private/blind/self at the time of rolling the save
--   Having your modifiers window roll mode set to private/blind/self
--   Holding `ctrl` while clicking on the inline save
+Once rolled, a tooltip containing all the save details can be seen by hovering over the button.
 
 > [!NOTE]
-> Re-rolled saves will keep the private state of the original roll.
+> A `Roll NPC Saves` button is added to the message for the GM, making rolling all the saves easier.
 
-# Damage-less Spell
+> [!NOTE]
+> The information provided in the tooltip is entirely dependent of the different system metagame settings.
 
-![](./images/targetHelper/saves.webp)
+> [!NOTE]
+> You can reroll a save by clicking the button once more.
 
-Because some spells don't have damage but still have saves, those will have the extra rows directly injected in the spell message, you will be able to roll targeted saves from there.
+> [!NOTE]
+> The `Pf2E Modifiers Matter` module is used to display more data and color the modifiers which matter.
 
-If you use the regular save button of the message, the module will first try to roll the inline save for the selected tokens that are also targets to the message and have yet to roll.
+> [!NOTE]
+> Using the regular system save button while having some of the message's targets selected will first roll the inline save for each target that has yet to roll it instead of rolling a regular system check.
 
-# Prompted Save Check
+## Drop save onto message
+
+![](./images/targetHelper/drops.webp)
+
+The module allows you to drag & drop any inline save onto a damage or action message, adding the save to it.
+
+-   One must be the author of the message (or a GM) to drag & drop a save onto it.
+-   A save cannot be dropped onto a message that already contains a save.
+
+## Damage Message
+
+![](./images/targetHelper/damage-rows.webp)
+
+Target rows are also added to damage message, allowing you to apply damage directly to the token's actor without having to select them.
+
+If the message contains save data, the save buttons will also be shown there and if it is a `basic` save, damage buttons will be highlighted to indicate which one should be used based on the degree of success.
+
+> [!NOTE]
+> When damage is applied to an actor by using one of the target row damage buttons, the message is updated to reflect damage application, blurring the rows.
+
+## Splash Damage
+
+![](./images/targetHelper/splash.webp)
+
+The module has a special handling of splash damage, adding an extra `Set Splash Target` button, those target will only have the splash damage buttons shown in their target row while regular targets will see both button types.
+
+> [!NOTE]
+> The module does some smart blurring for splash damage to help you spread the damages easily.
+
+## Spell Message
+
+A spell message with a save will have the target rows added to it, if the spell message also has a damage component to it, clicking on the damage button will transfer all the save data to the newly created damage message and clear the spell message completely.
+
+> [!NOTE]
+> Spell variants are fully supported and save rolls made in one variant will only exist in that variant's context.
+
+## Action Message
+
+When sending an action to chat, if its description contains a single inline save, the module will automatically parse the link and turn it into save data for the message (skipping the whole drag & drop requirement).
+
+If the message description contains inline damage links, clicking any of them will transfer the save data into the newly generated damage message and clear the action message.
+
+> [!NOTE]
+> You can restart the whole process of the action message by dropping the inline save onto itself if needed.
+
+## Prompted Save Check
 
 ![](./images/targetHelper/prompted.webp)
 
-Prompted messages are ones that only<sup>[[1]](#only-details)</sup> includes a save inline link, those messages [`before`] will be reformatted and contain extra rows to manage target saves [`after`].
-
-If you use the big save button, the module will first try to roll the inline save for the selected tokens that are also targets to the message and have yet to roll.
-
-Depending on the origin of those messages, more details will be shown than normal respecting the different metagame settings and ownership rights.
+Prompted messages are ones that only<sup>[[1]](#only-details)</sup> contain a save inline link, those messages [`before`] will be reformatted and be able to receive target rows [`after`]. Depending on the origin of those messages, more details will be shown than normal while still respecting the different metagame settings and ownership rights.
 
 The system generates two types of those:
 
@@ -55,66 +95,76 @@ The system generates two types of those:
 
 <a name="only-details"><sup>[1]</sup></a> The message can actually have more than just the inline link: a flavor text or a preceding label to the link. Those are not only taken into account but also reused to generate the new layout.
 
-# Set Targets
+# Settings
 
-A `Set Targets` button will appear in the message for the GM or owner of the message, using it will reset the targets to the current ones. Re-adding a previous target will put its save and applied damage to the state they were before.
+## Enabled 🌎 🔃
 
-## Set Splash Targets
+Enabled the 'Target Helper' feature in your world.
 
-On messages with a splash roll, an extra `Set Splash Targets` button is added, it isn't required to use it but it can be helpful for the user to make it obvious which targets should be affected by the main damage and which should be affected by the splash.
+## Add Targets to Messages 👤 ✅
 
-# Roll NPC Saves
+Will add extra targets to chat messages where damage can be applied and saves can be rolled.
 
-A `Roll NPC Saves` button will appear in the message for the GM if the message has any non-player owned target that have yet to roll its save, using it will roll all the remaining saves for those targets.
+## Upgrade Checks Messages 👤 ✅
 
-# Drag & Drop Inline Save
+Upgrades the simple inline save messages into something that can be used by the feature. Also adds more details to it.
 
-![](./images/targetHelper/drops.webp)
+## Small Damage Buttons 👤 ✅
 
-Some non-spell damage messages are supposed to make use of a save, there is no way to directly link inline saves to a message for such cases but the module allows you to drag & drop any inline save onto a damage or action (ability & feat) message, adding the save to it.
+Reduce the size of damage buttons for the extra targets.
 
--   One must be the author of the message (or a GM) to drag & drop a save onto it.
--   A save cannot be dropped onto a message that already contains a save.
+# API
+
+```js
+game.toolbelt?.api.targetHelper = {
+    /** get the current target uuids for the message */
+    getMessageTargets: (message: ChatMessagePF2e) => string[],
+    /** override the current target uuids of the message */
+    setMessageFlagTargets: (updates: Record<string, any>, targets: string[] ) => Record<string, any>
+}
+```
 
 # Hooks
 
-The feature calls two custom hooks when a save roll/reroll is made.
+This tool calls the following custom hooks whenever a save is rolled/rerolled.
 
 ```js
-// pf2e-toolbelt.rollSave
-
+// hook: "pf2e-toolbelt.rollSave"
 type RollSaveHook = {
     roll: Rolled<CheckRoll>,
     message: ChatMessagePF2e,
     rollMessage: ChatMessagePF2e,
     target: TokenDocumentPF2e,
-    data: MessageTargetSave,
+    data: SaveRollData,
 };
-```
 
-```js
-// pf2e-toolbelt.rerollSave
-
+// hook: "pf2e-toolbelt.rerollSave"
 type RerollSaveHook = {
     oldRoll: Rolled<CheckRoll>,
     newRoll: Rolled<CheckRoll>,
     keptRoll: Rolled<CheckRoll>,
     message: ChatMessagePF2e,
     target: TokenDocumentPF2e,
-    data: MessageTargetSave,
+    data: SaveRollData,
+};
+
+type SaveRollData = {
+    die: number,
+    dosAdjustments?: Record<string, { label: string, amount: DegreeAdjustmentAmount }>,
+    modifiers: { label: string, modifier: number }[],
+    notes: RollNoteSource[],
+    private: boolean,
+    rerolled?: RerollType,
+    roll: string,
+    significantModifiers?: {
+        appliedTo: "roll" | "dc",
+        name: string,
+        significance: "ESSENTIAL" | "HELPFUL" | "NONE" | "HARMFUL" | "DETRIMENTAL",
+        value: number,
+    }[],
+    statistic: SaveType,
+    success: DegreeOfSuccessString,
+    unadjustedOutcome?: DegreeOfSuccessString | null,
+    value: number,
 };
 ```
-
-# Settings
-
-## Enabled 🌎 🔃
-
-Enables this feature in your world.
-
-## Add Targets to Messages 👤 ✅
-
-Will add extra targets to chat messages where damage can be applied and saves can be rolled.
-
-## Small Buttons 👤 ✅
-
-Reduce the size of damage buttons for the extra targets.

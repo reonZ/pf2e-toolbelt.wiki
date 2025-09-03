@@ -4,11 +4,15 @@ This feature allows you to merge a damage message with another one that precedes
 
 -   The module will look for a matching message among the 5 preceding the current one.
 -   The other message must have the same origin actor
--   The other message must have the same target(s) (including targets from the `Target Helper` feature)
+-   The other message must have the same target(s) (including targets from the [Target Helper](https://github.com/reonZ/pf2e-toolbelt/wiki/Target-Helper) tool)
 
-You can merge more than two messages together. Merged messages can be split back into their original messages.
+> [!NOTE]
+> You can merge more than two messages together.
 
-# Inject Damage
+> [!NOTE]
+> Merged messages can be split back into their original messages.
+
+## Inject Damage
 
 ![](./images/mergeDamages/inject.webp)
 
@@ -21,6 +25,10 @@ You can also inject damage instead directly into a previous message without merg
 
 # Settings
 
-## Enabled 👤
+## Merge Button 👤
 
-Enables the feature for you.
+Adds a button to damage messages allowing them to be merged with other damage messages.
+
+## Inject Button 👤
+
+Adds a button to damage messages allowing them to be injected to a previous damage message.

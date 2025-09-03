@@ -5,6 +5,9 @@ This feature tracks rolls in your world and offers an interface to see their sta
 > [!NOTE]
 > You can select more than one user/actor using the `[Shift]` key.
 
+> [!NOTE]
+> Only creatures that are exclusively owned by one user are displayed in the list.
+
 > [!IMPORTANT]
 > The module won't record anything when a single user is logged in unless you enable the debug mode `CONFIG.debug.modules = true`
 
@@ -35,7 +38,7 @@ The feature offers a set of filters to see statistics based on roll types or tim
 
 # Encounter
 
-When an ecounter `begins`, it is automatically registered by the module. You can then access the data recorded while the encounter was taking place.
+When an encounter `begins`, it is automatically registered by the module. You can then access the data recorded while the encounter was taking place.
 
 # Session
 
@@ -53,44 +56,28 @@ The GM can clear records of rolls, encounters and sessions older than `end of da
 
 ## Enabled 🌎 🔃
 
-Enables the feature in your world.
+Track rolls to see if your players are really that unlucky.
 
 # API
 
-```javascript
-/*
- * retrieves the api object for this feature
- */
-game.modules.get("pf2e-toolbelt")?.api.rollsTracker;
-```
-
-```javascript
-/*
- * Starts a new session, you are not required to end the last session
- */
-startSession: () => Promise<void>
-```
-
-```javascript
-/*
- * Ends the current session if any
- */
-endSession: () => Promise<void>
-```
-
-```javascript
-/*
- * Pause/resume/toggle the recording of rolls in your world
- * Sessions and encounters will still be registered while paused
- */
-togglePause: (paused?: boolean) => Promise<void>
-```
-
-```javascript
-/*
- * Clear rolls, sessions and encounters from your world
- * Everything older than 'days' will be removed if provided
- * If no 'days' argument, a popup will ask you to provide a date
- */
-deleteRecords: (days?: number) => Promise<void>
+```js
+game.toolbelt?.api.rollTracker = {
+    /**
+     * clear rolls, sessions and encounters from your world.
+     * everything older than 'days' will be removed if provided.
+     * if no 'days' argument, a popup will ask you to provide a date.
+     */
+    deleteRecords: (days?: number) => Promise<number | undefined>,
+    /** Ends the current session if any */
+    endSession: () => Promise<void>,
+    /** open the RollTracker application */
+    openTracker: () => Promise<RollTracker>,
+    /** starts a new session, you are not required to end the last session */
+    startSession: () => Promise<void>,
+    /**
+     * pause/resume/toggle the recording of rolls in your world.
+     * sessions and encounters will still be registered while paused
+     */
+    togglePause: (paused?: boolean) => Promise<void>
+}
 ```

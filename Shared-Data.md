@@ -1,50 +1,77 @@
-This feature lets you link an actor to another one and share data with one another. You can find a list of new options in the `Configuration` menu of an actor.
+This feature binds an actors together to share their data. To configurate shared options, click on the new `Share` button in the actor sheet's header.
 
-![](./images/sharedData/config.webp)
+![](./images/sharedData/share-configs.webp)
 
 > [!NOTE]
+> Depending on the actor type and the master type selected, different options will be available to you while those incompatible will be disabled.
+
+> [!IMPORTANT]
 > Only a GM can have access to those options.
 
-# Master
+## Master
 
-This is where you can select a master for this actor.
+Select a master with whom this actor will share data.
 
--   Only a "linked" character can be selected as a master.
 -   A master cannot also have a master.
 -   A master can share data with multiple actors.
--   NPCs cannot use the `Skills Proficiencies`, `Hero Points` or `Weapon Runes` options.
 
-This option doesn't do anything in itself.
+> [!IMPORTANT]
+> If a unlinked actor is chosen as master, the world actor will be used.
 
-# Health Pool
+> [!NOTE]
+> This option doesn't do anything in itself.
 
-Both actors will share their health and stamina with each others and any modification made to either actor will be reflected to the other.
+## Armor Runes
+
+Use the master's invested armor/bracers potency & resilient runes.
+
+> [!NOTE]
+> If both exist on the master, the best runes for each category will be used from them.
+
+## Health Pool
+
+Share health & stamina points with its master and any modification to those done to either actor will be reflected to the other.
 
 > [!NOTE]
 > The values are pulled from the master.
 
-# Time Events
-
-Whenever the master's turn starts/ends, initiative changes or rest for the night, the events will also be triggered for this actor.
-
-# Skills Proficiencies
-
-This actor will mimic its master's skills proficiencies when they are at a higher rank that its own.
-
-# Hero Points
+## Hero Points
 
 Both actors will share their hero points and any modification made on either actor will be reflected to the other.
 
 > [!NOTE]
 > The values are pulled from the master.
 
+## Skills Proficiencies & Modifiers
+
+Use the master's skills proficiencies. Also add the master's item modifiers for skills and perception.
+
+> [!NOTE]
+> Only use a master's proficiency if it is actually greater than the one on the actor.
+
+> [!IMPORTANT]
+> To avoid some issues, the master AC bonus is set as `potency` instead of `item` for eidolon and eldamon creatures
+
+## Spellcasting
+
+Use the master's spellcasting proficiency and it's focus pool.
+
+## Time Events
+
+Whenever the master's turn starts/ends or initiative changes, the events will also be triggered for this actor. It will also use the master to calculate remaining duration for effects.
+
+> [!NOTE]
+> Bound actors will also receive the master's encounter `Roll Options`.
+
 # Weapon Runes
 
-This actor's weapons/strikes will use its master's `invested` weapon fundamental and property runes. If more than one weapon is `invested`, the "best" one will be used.
+Use the master's invested handwraps/weapon fundamental & property runes.
 
-# Armor Runes
+> [!NOTE]
+> You need to add the `invested` trait to a weapon to use it with this option.
 
-This actor will use its master's `invested` armor/bracers potency and resilient runes. If both exist on the master, the best runes for each category will be used from them.
+> [!NOTE]
+> If more than one weapon is invested, some computation will be done to try to identify the "best" one.
 
 # Settings
 
