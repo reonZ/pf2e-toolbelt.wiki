@@ -1,4 +1,4 @@
-This feature binds an actors together to share their data. To configurate shared options, click on the new `Share` button in the actor sheet's header.
+This feature binds two actors together to share their data. To configurate shared options, click on the new `Share` button in the actor sheet's header.
 
 ![](./images/sharedData/share-configs.webp)
 
