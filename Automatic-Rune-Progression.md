@@ -19,16 +19,16 @@ A variant of the `Automatic Bonus Progression` variant. It will automatically ad
 
 ## Enabled 🌎 🔃
 
-Should your world use the Automatic Rune Progression Variant
+Should your world use this Variant. It automatically updates weapons and armors giving them fundamental runes/improvements at the appropriate level.
 
 ## Force Update 🌎 ✅
 
-When enabled, the runes will always be updated based on actor level. When disabled only the runes that are currently at a lower value than what they should be for that level will be upgraded.
+When enabled, the runes/grade will always be updated based on actor level. When disabled only the runes/grade that are currently at a lower value than what they should be for that level will be upgraded.
 
-## No Rune Price 🌎 ✅
+## No Rune/Improvement Price 🌎 ✅
 
-Should fundamental rune prices be subtracted from the weapon price.
+Should fundamental rune/improvement prices be subtracted from the weapon price.
 
-## Shield Rune 🌎
+## Shield Rune/Improvement 🌎
 
-Should reinforcing runes also be added to shields.
+Should shields also be updated.

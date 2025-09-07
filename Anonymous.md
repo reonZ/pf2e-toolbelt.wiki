@@ -9,6 +9,10 @@ Fully anonymize spells casted by NPCs for players, it leaves the appropriate but
 
 # Settings
 
+## Anonymize NPC Actions 🌎 🔃
+
+Actions sent to chat by a non-player owned actor will be anonymized for players.
+
 ## Anonymize NPC spells 🌎 🔃
 
 Spells casted by a non-player owned actor will be anonymized for players.
