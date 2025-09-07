@@ -2,14 +2,14 @@
 
 Whenever a template is placed/created on the board, a new popup window will show up and let you select which tokens to target.
 
-> [!NOTE]
+> [!IMPORTANT]
 > if you are using the `Token Magic FX` module, you must disable the `Automatically hide template elements` setting from it or this feature will not work.
 
 > [!NOTE]
-> You can hold the `Ctrl` key before creating the template to skip this feature.
-
-> [!NOTE]
 > When using the `Target` or `Cancel` buttons on the popup, the current state of the `Remove Template` option will be used while clicking on the `x` button to close the popup will not.
+
+> [!TIP]
+> You can hold the `Ctrl` key before creating the template to skip this feature.
 
 # Settings
 

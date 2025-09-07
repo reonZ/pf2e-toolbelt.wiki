@@ -2,14 +2,14 @@ This feature tracks rolls in your world and offers an interface to see their sta
 
 ![](./images/rollsTracker/tracker.webp)
 
-> [!NOTE]
-> You can select more than one user/actor using the `[Shift]` key.
+> [!IMPORTANT]
+> The module won't record anything when a single user is logged in unless you enable the debug mode `CONFIG.debug.modules = true`
 
 > [!NOTE]
 > Only creatures that are exclusively owned by one user are displayed in the list.
 
-> [!IMPORTANT]
-> The module won't record anything when a single user is logged in unless you enable the debug mode `CONFIG.debug.modules = true`
+> [!TIP]
+> You can select more than one user/actor using the `[Shift]` key.
 
 # Filters
 

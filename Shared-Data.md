@@ -2,11 +2,11 @@ This feature binds two actors together to share their data. To configurate share
 
 ![](./images/sharedData/share-configs.webp)
 
-> [!NOTE]
-> Depending on the actor type and the master type selected, different options will be available to you while those incompatible will be disabled.
-
 > [!IMPORTANT]
 > Only a GM can have access to those options.
+
+> [!NOTE]
+> Depending on the actor type and the master type selected, different options will be available to you while those incompatible will be disabled.
 
 ## Master
 
@@ -46,11 +46,11 @@ Both actors will share their hero points and any modification made on either act
 
 Use the master's skills proficiencies. Also add the master's item modifiers for skills and perception.
 
-> [!NOTE]
-> Only use a master's proficiency if it is actually greater than the one on the actor.
-
 > [!IMPORTANT]
 > To avoid some issues, the master AC bonus is set as `potency` instead of `item` for eidolon and eldamon creatures
+
+> [!NOTE]
+> Only use a master's proficiency if it is actually greater than the one on the actor.
 
 ## Spellcasting
 

@@ -10,7 +10,7 @@ After selecting the tokens that need to be moved, hold the keybind and click any
 > [!NOTE]
 > Any already existing token at the destination will not be taken into account for the spread out.
 
-> [!NOTE]
+> [!TIP]
 > if using `[Right Click]` the tokens will all be stacked onto one another at the clicked location instead of being spread out.
 
 # Settings

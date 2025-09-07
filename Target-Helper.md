@@ -4,13 +4,13 @@ This tool add target rows to different messages to handle inline save rolls and 
 > This tool requires a GM to be online to function.
 
 > [!NOTE]
+> A `Set Target` button is added to the message to add all the currently targeted tokens as targets for the message, this replace any target existing in the message. Any save rolled or damage already applied will remain in the message.
+
+> [!TIP]
 > You can drop foundry items (i.e. conditions, effects, equipment) on a target row header to simulate the behavior of dropping it on the token itself.
 
-> [!NOTE]
+> [!TIP]
 > You can also [Click] on a target header to select the token and `[Double Click]` to open its sheet. Hovering over it will highlight the associated token in the scene.
-
-> [!NOTE]
-> A `Set Target` button is added to the message to add all the currently targeted tokens as targets for the message, this replace any target existing in the message. Any save rolled or damage already applied will remain in the message.
 
 ## Saves
 
@@ -29,13 +29,13 @@ Once rolled, a tooltip containing all the save details can be seen by hovering o
 > The information provided in the tooltip is entirely dependent of the different system metagame settings.
 
 > [!NOTE]
-> You can reroll a save by clicking the button once more.
-
-> [!NOTE]
 > The `Pf2E Modifiers Matter` module is used to display more data and color the modifiers which matter.
 
 > [!NOTE]
 > Using the regular system save button while having some of the message's targets selected will first roll the inline save for each target that has yet to roll it instead of rolling a regular system check.
+
+> [!TIP]
+> You can reroll a save by clicking the button once more.
 
 ## Drop save onto message
 
@@ -79,7 +79,7 @@ When sending an action to chat, if its description contains a single inline save
 
 If the message description contains inline damage links, clicking any of them will transfer the save data into the newly generated damage message and clear the action message.
 
-> [!NOTE]
+> [!TIP]
 > You can restart the whole process of the action message by dropping the inline save onto itself if needed.
 
 ## Prompted Save Check

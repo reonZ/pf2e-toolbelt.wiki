@@ -5,10 +5,10 @@ A simple widget to track arbitrary resources in your client or share them with o
 You can update an owned resource by clicking on its `min` or `max` value directly in the widget. A keyboard modifier can be set to change the amount a resource is incremented/decremented when clicking on it.
 
 > [!NOTE]
-> Use `[Right Click]` on a resource to edit it.
-
-> [!NOTE]
 > Other users shared resources will always appear at the top of the widget before your own resources.
+
+> [!TIP]
+> Use `[Right Click]` on a resource to edit it.
 
 ## Resource Menu
 
@@ -24,10 +24,10 @@ When creating/editing a resource you can set the following:
 > [!NOTE]
 > When editing a resource, an extra `Delete Resource?` will appear at the bottom of the menu.
 
-> [!NOTE]
+> [!TIP]
 > You can move the widget by dragging the big icon.
 
-> [!NOTE]
+> [!TIP]
 > You can toggle the tracker using the button in the left UI controls.
 
 # Settings

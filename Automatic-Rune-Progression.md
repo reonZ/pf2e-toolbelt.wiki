@@ -6,14 +6,14 @@ A variant of the `Automatic Bonus Progression` variant. It will automatically ad
 -   Armors get `potency` and `resilient` runes automatically at the level ABP would give their bonus equivalent.
 -   Shields get `reinforcing` runes automatically at the level of the rune (since there is no equivalent in the ABP)
 
-> [!NOTE]
-> Unarmed attacks still require `Handwraps of Mighty Blows` as usual. Though the module allows you to remove the `Invested` trait from them.
+> [!WARNING]
+> Do not enable the system `Automatic Bonus Progression` variant rule while using this tool.
 
 > [!IMPORTANT]
 > When a shield rune is changed, the module has no way to update the shield current HP in proportion of the old and new max values, so users have to do it manually.
 
-> [!WARNING]
-> Do not enable the system `Automatic Bonus Progression` variant rule while using this tool.
+> [!NOTE]
+> Unarmed attacks still require `Handwraps of Mighty Blows` as usual. Though the module allows you to remove the `Invested` trait from them.
 
 # Settings
 
