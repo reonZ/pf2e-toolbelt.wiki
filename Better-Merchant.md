@@ -5,6 +5,20 @@ This tool add new functionalities the the system merchant actor
 > [!IMPORTANT]
 > This tool requires a GM to be online to function.
 
+# Sell Items Button
+
+This feature will open a new window containing all the valid items of the currently selected token (or the assigned actor) that the merchant could be interested in buying. For an item to show on the list, it must:
+
+-   Be identified
+-   Have a quantity of `1` or more
+-   Not belong the the `Coins` stack group
+-   Match a `Buy Filter` from the merchant
+
+Price displayed in the list are already using the matching filter ratio, you can hover over it to see the original price of the items.
+
+> [!NOTE]
+> Prices are colored based on an assumed ratio of `1` for treasures and `0.5` for the other items.
+
 # Buy Item Button
 
 A new `Buy Item` button is added to each merchant item to directly engage in a buy trade without having to drag & drop the item onto another actor's token/sheet.
