@@ -42,6 +42,10 @@ Both actors will share their hero points and any modification made on either act
 > [!NOTE]
 > The values are pulled from the master.
 
+## Languages
+
+Add the master's languages to the bound actor.
+
 ## Skills Proficiencies & Modifiers
 
 Use the master's skills proficiencies. Also add the master's item modifiers for skills and perception.
