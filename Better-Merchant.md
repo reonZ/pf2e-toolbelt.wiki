@@ -23,9 +23,13 @@ Price displayed in the list are already using the matching filter ratio, you can
 
 A new `Buy Item` button is added to each merchant item to directly engage in a buy trade without having to drag & drop the item onto another actor's token/sheet.
 
+# Create Scrolls
+
+This feature lets you use the compendium browser to filter spells you would like to turn into scrolls and add to the merchant. Once the filters setup, click on the new `Add To Merchant` button found in the header and a new window with all the filtered spells will show up where you can select which ones you want to be made into scrolls and at which heightened level.
+
 # From Browser
 
-This feature lets you use the compendium browser to filter the items you would like to add to the merchant, once the filters setup, click on the new `Add To Merchant` button found in the header. A new window will all the filtered items will show up where you can select up to 100 of to instantly add to the merchant.
+This feature lets you use the compendium browser to filter the items you would like to add to the merchant. Once the filters setup, click on the new `Add To Merchant` button found in the header and a new window with all the filtered items will show up where you can select up to 100 of to instantly add to the merchant.
 
 # Setup Filters
 
