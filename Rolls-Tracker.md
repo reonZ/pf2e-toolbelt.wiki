@@ -3,7 +3,7 @@ This feature tracks rolls in your world and offers an interface to see their sta
 ![](./images/rollsTracker/tracker.webp)
 
 > [!IMPORTANT]
-> The module won't record anything when a single user is logged in unless you enable the debug mode `CONFIG.debug.modules = true`
+> The module won't record anything when a single user is logged in unless you enable the debug mode `CONFIG.debug["pf2e-toolbelt"`
 
 > [!NOTE]
 > Only creatures that are exclusively owned by one user are displayed in the list.
