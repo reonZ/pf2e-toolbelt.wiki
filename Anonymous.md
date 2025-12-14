@@ -16,3 +16,16 @@ Actions sent to chat by a non-player owned actor will be anonymized for players.
 ## Anonymize NPC spells 🌎 🔃
 
 Spells casted by a non-player owned actor will be anonymized for players.
+
+## Show Traits 🌎 🔃
+
+When the module anonymize a message, should traits still be displayed.
+
+The blacklist contains the following traits:
+
+    "curse"
+    "disease"
+    "fortune"
+    "incapacitation"
+    "misfortune"
+    "mythic"
