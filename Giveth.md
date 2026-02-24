@@ -19,7 +19,16 @@ Should players be able to drop effects & conditions onto actors they do not own.
 
 ```javascript
 game.toolbelt?.api.giveth = {
-
+    /**
+     * use the module's giveth feature directly,
+     * make sure to provide the appropriate drop data including
+     * the context if necessary.
+     */
+    givethEffect: (
+        targetActor: CreaturePF2e,
+        originalItem: EffectPF2e | ConditionPF2e,
+        data: DropCanvasItemData
+    ) =>  Promise<void>,
     /**
      * return 'true' if the user can drop the effect on the actor
      * this encompass regular foundry/system and giveth specific drop rights

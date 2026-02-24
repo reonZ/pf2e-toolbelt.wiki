@@ -8,10 +8,10 @@ The action will not automatically be sent to chat (nor does its uses be updated)
 
 The following are forwarded to the macro for you to use:
 
--   `actor`: the owner of the action
--   `item`: the action item
--   `use`: function to send the action to chat (and consume 1 use if needed)
--   `cancel`: function to send a notification back to the user warning them that the action was canceled
+- `actor`: the owner of the action
+- `item`: the action item
+- `use`: function to send the action to chat (and consume 1 use if needed)
+- `cancel`: function to send a notification back to the user warning them that the action was canceled
 
 > [!NOTE]
 > You cannot add a macro to a `Passive` action
@@ -27,11 +27,11 @@ When adding a macro to a spell, the module intercept spell casting from any sour
 
 The following are forwarded to the macro for you to use:
 
--   `actor`: the owner of the spell
--   `spell`: the spell item
--   `options`: the original `CastOptions` data
--   `cast`: function to actually cast the spell, it accepts an option argument of type `CastOptions` to customize the cast
--   `cancel`: function to send a notification back to the user warning them that the spell cast was canceled
+- `actor`: the owner of the spell
+- `spell`: the spell item
+- `options`: the original `CastOptions` data
+- `cast`: function to actually cast the spell, it accepts an option argument of type `CastOptions` to customize the cast
+- `cancel`: function to send a notification back to the user warning them that the spell cast was canceled
 
 ```js
 interface CastOptions {
@@ -52,10 +52,10 @@ When adding a macro to an inventory item, a `use` button icon is added to the it
 
 The following are forwarded to the macro for you to use:
 
--   `actor`: the owner of the item
--   `item`: the inventory item
--   `use`: function to use/consume the item (compatible with the `Use Consumable` setting)
--   `cancel`: function to send a notification back to the user warning them that the item use was canceled
+- `actor`: the owner of the item
+- `item`: the inventory item
+- `use`: function to use/consume the item (compatible with the `Use Consumable` setting)
+- `cancel`: function to send a notification back to the user warning them that the item use was canceled
 
 > [!NOTE]
 > You cannot add a macro to a `Wand` or `Scroll` consumable
@@ -79,6 +79,22 @@ Adds a way to link a macro to equipment & consumable items.
 ## Spell Macro 🌎
 
 Adds a way to link a macro to spells.
+
+## Physical Actions
+
+Adds a new RuleElement that generates virtual actions whenever a physical item is equipped/invested.
+The rule element consist of a single `uuid` property and the `Actionable` key.
+
+The module reproduces pretty much every aspect of a regular action, from the `Send to Chat` feature to the frequency updating on turn change.
+
+> [!NOTE]
+> The generated actions are completely virtual and do not exist on the actor's data, they cannot themselves have functionning rule element.
+
+> [!NOTE]
+> Virtual actions can on the other hand be affected by rule elements (e.g. `AdjustModifier`, `ItemAlteration`)
+
+> [!NOTE]
+> The virtual data is kept inside the `Actionable` RE itself, it is auto generated once the item is saved, you should not touch the `data` property inside the RE. This also means that literally no data will linger in the actor or the item if you decide to remove the RE.
 
 ## Use Consumable 👤
 

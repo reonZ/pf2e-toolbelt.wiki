@@ -43,8 +43,8 @@ Once rolled, a tooltip containing all the save details can be seen by hovering o
 
 The module allows you to drag & drop any inline save onto a damage or action message, adding the save to it.
 
--   One must be the author of the message (or a GM) to drag & drop a save onto it.
--   A save cannot be dropped onto a message that already contains a save.
+- One must be the author of the message (or a GM) to drag & drop a save onto it.
+- A save cannot be dropped onto a message that already contains a save.
 
 ## Damage Message
 
@@ -90,8 +90,8 @@ Prompted messages are ones that only<sup>[[1]](#only-details)</sup> contain a sa
 
 The system generates two types of those:
 
--   when clicking on `Post prompt to chat` icon of a inline link
--   when using the `Generate Check Prompt` macro
+- when clicking on `Post prompt to chat` icon of a inline link
+- when using the `Generate Check Prompt` macro
 
 <a name="only-details"><sup>[1]</sup></a> The message can actually have more than just the inline link: a flavor text or a preceding label to the link. Those are not only taken into account but also reused to generate the new layout.
 
@@ -99,7 +99,7 @@ The system generates two types of those:
 
 ## Enabled 🌎 🔃
 
-Enabled the 'Target Helper' feature in your world.
+Enable the 'Target Helper' feature in your world.
 
 ## Add Targets to Messages 👤 ✅
 
