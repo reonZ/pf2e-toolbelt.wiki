@@ -110,6 +110,18 @@ The `use` button for self-applied effect will automatically apply the effect.
 game.toolbelt?.api.actionable = {
     /** Return null if the action has a self-applied effect or is a crafting action */
     getActionMacro: (action: AbilityItemPF2e | FeatPF2e) => Promise<Maybe<MacroPF2e>>,
-    getItemMacro: (item: ItemPF2e) => Promise<Maybe<MacroPF2e>>,
+    getItemMacro: (item: ItemPF2e) => Promise<MacroPF2e | undefined>,
+    getVirtualAction(data: actionable.ActionableData): Promise<AbilityItemPF2e | null>,
+    getVirtualActionsData(actor: ActorPF2e): Record<string, actionable.VirtualActionData>,
+    updateActionFrequency(
+        event: Event,
+        item: AbilityItemPF2e<ActorPF2e> | FeatPF2e<ActorPF2e>,
+        virtualData?: actionable.VirtualActionData,
+    ): Promise<unknown> | undefined,
+    useAction(
+        event: Event,
+        item: AbilityItemPF2e<ActorPF2e> | FeatPF2e<ActorPF2e>,
+        virtualData?: actionable.VirtualActionData,
+    ): Promise<unknown>,
 }
 ```
