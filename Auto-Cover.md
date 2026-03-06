@@ -1,5 +1,34 @@
 This tool automatically adds cover to targets when an attack is rolled for the purpose of the attack only.
 
+# Walls Cover
+
+## Center to Center
+
+Test for intersection from a single line between the center of both tokens.
+
+## Center to Spread
+
+Test for intersections between the center of the origin token and four spread points in the target token.
+The points are placed in similar pattern as the four corners at 75% from the center.
+
+## Center to Corners
+
+Test for intersections between the center of the origin token and the four corners of the target token.
+
+## Corners to Center
+
+Test for intersections between the four corners of the origin token and the center of the target token.
+If at least one of them does not intersect, no cover is added.
+
+> [!TIP]
+> You can hold the `Alt` key to display live auto-cover highlights between your selections and targets
+
+# Cover Override
+
+![](./images/autoCover/override.webp)
+
+You can override any cover on a target using the newly added `Override Cover` select in the `Check Modifiers` dialog.
+
 # Settings
 
 ## Walls Cover 🌎 (Disabled)
@@ -11,7 +40,7 @@ The center of each creatures will always be tested.
 
 Should creatures provide `lesser` cover when an attack is rolled.
 
-> [!TIP]
+> [!NOTE]
 > Creatures will provide `standard` cover if they are two size large than both the `origin` and `target` creatures.
 
 ## Skip Dead Creatures 🌎 ✅
