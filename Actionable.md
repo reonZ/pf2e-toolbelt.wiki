@@ -64,7 +64,88 @@ The following are forwarded to the macro for you to use:
 
 ![](./images/actionable/use-consumable.webp)
 
-This feature adds a `use` button icon in the actor sheet, clicking on it will generate a custom and improved version of what the system normally generates when clicking on the `Use` button in the item description.
+This feature adds a `use` button icon in the actor sheet, clicking on it will generate a custom and improved version of
+what the system normally generates when clicking on the `Use` button in the item description.
+
+## Virtual Actions
+
+The module adds a custom rule element that can be added to physical items and will act like the system's `GrantItem`
+but instead of physically adding the item in your actor's data, the actions will be generated on the fly during data preparation.
+
+This come with the adventage of circumventing the limitation of the system but comes with its own, mainlythe fact that
+virtual actions cannot themselves have rule elements (they can but they won't work).
+
+Other than that, phe module reproduces pretty much every aspect of a regular action,
+from the `Send to Chat` feature to the frequency updating on turn change/rest.
+
+The rule element format is as follow:
+
+```json
+{
+  "key": "Actionable",
+  "uuid": "<source-uuid-of-the-action>"
+}
+```
+
+> [!NOTE]
+> Virtual actions can be affected by some rule elements (e.g. `AdjustModifier`, `ItemAlteration`)
+
+> [!NOTE]
+> The virtual data is kept inside the `Actionable` RE itself, it is auto generated once the item is saved, you should not touch the `data` property inside the RE. This also means that literally no data will linger in the actor or the item if you decide to remove the RE.
+
+## Virtual Spells
+
+The module adds a custom rule element that can be added to physical items and will generate virtual spellcasting entry and spells
+in the `Activations` tab where you can normally find scrolls and spells.
+
+The module reproduce everything you would expect from a regular spellcasting entry and spells. Uses will be reset during long rest.
+
+The rule element format is as follow with only the `key` and `uuid` required:
+
+```json
+{
+  "key": "ItemCast",
+  "uuid": "<source-uuid-of-the-spell>",
+  "attribute": "cha",
+  "dc": 15,
+  "max": 1;
+  "rank": 1;
+  "tradition": "arcane";
+}
+```
+
+![](./images/actionable/generate-cast.webp)
+
+The module adds a convenient button to automatically parse the item's description and find any spell in it.
+It will try to infer a few of the properties that should be added to the rule element (as shown in the screenshot above) but this is limited.
+You must fill the missing data in the popu window (here, it would require you to set the `max` to `1`).
+
+> [!IMPORTANT]
+> The module has to go beyond what the system normally do, it creates a virtual `consumable` to host the spell. Because it is virtual, it cannot be accessed using `actor.items` or `actor.itemTypes.consumable`.
+
+> [!IMPORTANT]
+> The module always considers that the uses of the spell are daily, you will have to handle them manually if it is anything else.
+
+> [!NOTE]
+> While it can be added to any item in your world/compendiums, the RE will only be active if the item is in a `Character` inventory.
+
+> [!NOTE]
+> The module prevents the user from casting any virtual spell if the parent item isn't equipped/invested.
+
+> [!TIP]
+> If you provide a `DC`, the module will create a special statistic for the spellcasting entry and will not limit its usage to the character.
+
+> [!TIP]
+> If no `DC` is provided, the module will look for a valid spellcasting entry already on the character to use as the base for the generated spellcasting. If none is found, no virtual entry will be generated.
+
+> [!TIP]
+> If you provide a `max` property, the module will add an section in the spellcasting entry for you to manage the use (which is normally not a thing for scrol/wand).
+
+> [!TIP]
+> If you provide a `rank` property, it will override the rank at which the spell will be heightened during preparation.
+
+> [!TIP]
+> You can override the generated spellcasting entry `attribute` and `tradition` by providing them in the RE.
 
 # Settings
 
@@ -80,21 +161,13 @@ Adds a way to link a macro to equipment & consumable items.
 
 Adds a way to link a macro to spells.
 
-## Physical Actions
+## Physical Actions 🔃
 
 Adds a new RuleElement that generates virtual actions whenever a physical item is equipped/invested.
-The rule element consist of a single `uuid` property and the `Actionable` key.
 
-The module reproduces pretty much every aspect of a regular action, from the `Send to Chat` feature to the frequency updating on turn change.
+## Item Spell Casting 🔃
 
-> [!NOTE]
-> The generated actions are completely virtual and do not exist on the actor's data, they cannot themselves have functionning rule element.
-
-> [!NOTE]
-> Virtual actions can on the other hand be affected by rule elements (e.g. `AdjustModifier`, `ItemAlteration`)
-
-> [!NOTE]
-> The virtual data is kept inside the `Actionable` RE itself, it is auto generated once the item is saved, you should not touch the `data` property inside the RE. This also means that literally no data will linger in the actor or the item if you decide to remove the RE.
+Adds a new RuleElement that generates virtual spellcasting entries whenever a physical item is equipped/invested.
 
 ## Use Consumable 👤
 

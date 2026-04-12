@@ -1,5 +1,14 @@
 This tool automatically adds cover to targets when an attack is rolled for the purpose of the attack only.
 
+> [!NOTE]
+> The module will automatically handle the `Aim-Aiding` armor rune functionality.
+
+> [!NOTE]
+> Creatures will provide `standard` cover if they are two size large than both the `origin` and `target` creatures.
+
+> [!TIP]
+> You can hold the `Alt` key to display live auto-cover highlights between your selections and targets
+
 # Walls Cover
 
 ## Center to Center
@@ -20,9 +29,6 @@ Test for intersections between the center of the origin token and the four corne
 Test for intersections between the four corners of the origin token and the center of the target token.
 If at least one of them does not intersect, no cover is added.
 
-> [!TIP]
-> You can hold the `Alt` key to display live auto-cover highlights between your selections and targets
-
 # Cover Override
 
 ![](./images/autoCover/override.webp)
@@ -39,9 +45,6 @@ The center of each creatures will always be tested.
 ## Creatures Cover 🌎 (Disabled)
 
 Should creatures provide `lesser` cover when an attack is rolled.
-
-> [!NOTE]
-> Creatures will provide `standard` cover if they are two size large than both the `origin` and `target` creatures.
 
 ## Skip Dead Creatures 🌎 ✅
 
