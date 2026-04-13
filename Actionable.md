@@ -143,7 +143,7 @@ The rule element format is as follow with only the `key` and `uuid` required:
 
 The module adds a convenient button to automatically parse the item's description and find any spell in it.
 It will try to infer a few of the properties that should be added to the rule element (as shown in the screenshot above) but this is limited.
-You must fill the missing data in the popup window (here, it would require you to set the `max` to `1`).
+You can fill the missing data in the popup window (here, it would require you to set the `max` to `1`).
 
 # Settings
 
