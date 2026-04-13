@@ -108,23 +108,24 @@ The rule element format is as follow with only the `key` and `uuid` required:
   "uuid": "<source-uuid-of-the-spell>",
   "attribute": "cha",
   "dc": 15,
-  "max": 1;
-  "rank": 1;
-  "tradition": "arcane";
+  "max": 1,
+  "rank": 1,
+  "statistic": "kineticist",
+  "tradition": "arcane"
 }
 ```
 
-![](./images/actionable/generate-cast.webp)
+- If you provide a `statistic` slug, the module will look for it on the character and if found used for the entry.
+- If no `statistic` was provided/found and a `dc` is provided, the module will create a custom statistic for it.
+- If no `statistic` nor `dc` are provided, the module will look for a valid spellcasting entry already existing on the character
+  and use its statistic. It will give priority to one that could normally cast the spell if any.
 
-The module adds a convenient button to automatically parse the item's description and find any spell in it.
-It will try to infer a few of the properties that should be added to the rule element (as shown in the screenshot above) but this is limited.
-You must fill the missing data in the popup window (here, it would require you to set the `max` to `1`).
+- if you provide a `max` value greater than 0, it will be used to limit the amount of times the spell can be cast per day
+  (it will recharge during long rest).
+- if you provide a `rank` value greater than 0, it will be used to heightened the spell.
 
 > [!IMPORTANT]
 > The module has to go beyond what the system normally do, it creates a virtual `consumable` to host the spell. Because it is virtual, it cannot be accessed using `actor.items` or `actor.itemTypes.consumable`.
-
-> [!IMPORTANT]
-> The module always considers that the uses of the spell are daily, you will have to handle them manually if it is anything else.
 
 > [!NOTE]
 > While it can be added to any item in your world/compendiums, the RE will only be active if the item is in a `Character` inventory.
@@ -133,19 +134,16 @@ You must fill the missing data in the popup window (here, it would require you t
 > The module prevents the user from casting any virtual spell if the parent item isn't equipped/invested.
 
 > [!TIP]
-> If you provide a `DC`, the module will create a special statistic for the spellcasting entry and will not limit its usage to the character.
-
-> [!TIP]
-> If no `DC` is provided, the module will look for a valid spellcasting entry already on the character to use as the base for the generated spellcasting. If none is found, no virtual entry will be generated.
-
-> [!TIP]
-> If you provide a `max` property, the module will add an section in the spellcasting entry for you to manage the use (which is normally not a thing for scrol/wand).
-
-> [!TIP]
-> If you provide a `rank` property, it will override the rank at which the spell will be heightened during preparation.
+> If you provide a `rank` value to a `cantrip`, the module will override the default autoscaling behavior.
 
 > [!TIP]
 > You can override the generated spellcasting entry `attribute` and `tradition` by providing them in the RE.
+
+![](./images/actionable/generate-cast.webp)
+
+The module adds a convenient button to automatically parse the item's description and find any spell in it.
+It will try to infer a few of the properties that should be added to the rule element (as shown in the screenshot above) but this is limited.
+You must fill the missing data in the popup window (here, it would require you to set the `max` to `1`).
 
 # Settings
 
