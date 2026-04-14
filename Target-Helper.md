@@ -118,9 +118,9 @@ Reduce the size of damage buttons for the extra targets.
 ```js
 game.toolbelt?.api.targetHelper = {
     /** get the current target uuids for the message */
-    getMessageTargets: (message: ChatMessagePF2e) => string[],
+    getMessageTargets(message: ChatMessagePF2e): string[],
     /** override the current target uuids of the message */
-    setMessageFlagTargets: (updates: Record<string, any>, targets: string[] ) => Record<string, any>
+    setMessageFlagTargets(updates: Record<string, any>, targets: string[] ): Record<string, any>
 }
 ```
 

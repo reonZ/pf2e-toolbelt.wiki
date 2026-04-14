@@ -12,8 +12,8 @@ This feature binds two actors together to share their data. To configurate share
 
 Select a master with whom this actor will share data.
 
--   A master cannot also have a master.
--   A master can share data with multiple actors.
+- A master cannot also have a master.
+- A master can share data with multiple actors.
 
 > [!IMPORTANT]
 > If an unlinked actor is chosen as master, the world actor will be used.
@@ -82,3 +82,13 @@ Use the master's invested handwraps/weapon fundamental & property runes.
 ## Enabled 🌎 🔃
 
 Enables this feature in your world
+
+# API
+
+```javascript
+game.toolbelt?.api.shareData = {
+    getMasterInMemory(actor: CreaturePF2e): CreaturePF2e | undefined;
+    getSlavesInMemory(actor: CreaturePF2e, idOnly: false): CreaturePF2e[];
+    getSlavesInMemory(actor: CreaturePF2e, idOnly?: true): Set<ActorUUID> | undefined;
+}
+```

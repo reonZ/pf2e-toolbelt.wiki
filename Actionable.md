@@ -179,20 +179,73 @@ The `use` button for self-applied effect will automatically apply the effect.
 
 ```js
 game.toolbelt?.api.actionable = {
+    /**
+     * This is useful if you need to add multiple ItemCast rule elements to an item at the same time
+     * to avoid some very annoying loop of updates.
+     */
+    generateItemCastRuleSource(spell: SpellPF2e, data: ItemCastRuleSourceData): RuleElementSource,
     /** Return null if the action has a self-applied effect or is a crafting action */
-    getActionMacro: (action: AbilityItemPF2e | FeatPF2e) => Promise<Maybe<MacroPF2e>>,
-    getItemMacro: (item: ItemPF2e) => Promise<MacroPF2e | undefined>,
-    getVirtualAction(data: actionable.ActionableData): Promise<AbilityItemPF2e | null>,
-    getVirtualActionsData(actor: ActorPF2e): Record<string, actionable.VirtualActionData>,
+    getActionMacro(action: AbilityItemPF2e | FeatPF2e): Promise<Maybe<MacroPF2e>>,
+    getItemMacro(item: ItemPF2e): Promise<MacroPF2e | undefined>,
+    getVirtualAction(data: ActionableData): Promise<AbilityItemPF2e | null>,
+    getVirtualActionsData(actor: ActorPF2e): Record<string, VirtualActionData>,
+    getVirtualSpellData(actor: ActorPF2e, id: string): VirtualSpellData | undefined,
+    getVirtualSpellcastingData(actor: ActorPF2e, id: string): VirtualSpellData | undefined,
+    rechargeVirtualSpell: (
+        parent: PhysicalItemPF2e<CharacterPF2e>,
+        ruleIndex: number,
+    ) => Promise<ItemPF2e<CharacterPF2e>[]> | undefined,
+    updateVirtualSpellValue: (
+        parent: PhysicalItemPF2e<CharacterPF2e>,
+        ruleIndex: number,
+        value: number,
+    ) => Promise<ItemPF2e<CharacterPF2e>[]> | undefined,
     updateActionFrequency(
         event: Event,
         item: AbilityItemPF2e<ActorPF2e> | FeatPF2e<ActorPF2e>,
-        virtualData?: actionable.VirtualActionData,
+        virtualData?: VirtualActionData,
     ): Promise<unknown> | undefined,
     useAction(
         event: Event,
         item: AbilityItemPF2e<ActorPF2e> | FeatPF2e<ActorPF2e>,
-        virtualData?: actionable.VirtualActionData,
+        virtualData?: VirtualActionData,
     ): Promise<unknown>,
 }
+```
+
+```js
+type VirtualActionData = {
+    data: ActionableData;
+    parent: PhysicalItemPF2e<CharacterPF2e>;
+    ruleIndex: number;
+};
+
+type VirtualSpellData = {
+    attribute: "str" | "dex" | "con" | "int" | "wis" | "cha" | null | undefined;
+    dc: number | null | undefined;
+    max: number | null | undefined;
+    statistic: string | null | undefined;
+    tradition: "arcane" | "divine" | "occult" | "primal" | null | undefined;
+    entryId: string;
+    item: ConsumablePF2e<CharacterPF2e>;
+    parent: PhysicalItemPF2e<CharacterPF2e>;
+    ruleIndex: number;
+    spellId: string;
+    value: number | undefined;
+};
+
+type ItemCastRuleSourceData = {
+    attribute?: "str" | "dex" | "con" | "int" | "wis" | "cha" | null;
+    dc?: number | null;
+    max?: number | null;
+    rank?: OneToTen | null;
+    statistic?: string | null;
+    tradition?: "arcane" | "divine" | "occult" | "primal" | null;
+};
+
+type ActionableData = {
+    frequency?: number;
+    id: string;
+    sourceId: ItemUUID;
+};
 ```

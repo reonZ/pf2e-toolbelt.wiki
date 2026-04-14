@@ -9,10 +9,10 @@ This tool add new functionalities the the system merchant actor
 
 This feature will open a new window containing all the valid items of the currently selected token (or the assigned actor) that the merchant could be interested in buying. For an item to show on the list, it must:
 
--   Be identified
--   Have a quantity of `1` or more
--   Not belong the the `Coins` stack group
--   Match a `Buy Filter` from the merchant
+- Be identified
+- Have a quantity of `1` or more
+- Not belong the the `Coins` stack group
+- Match a `Buy Filter` from the merchant
 
 Price displayed in the list are already using the matching filter ratio, you can hover over it to see the original price of the items.
 
@@ -80,18 +80,18 @@ The service buyer is forwarded to the macro as the `actor` parameter as well as 
 
 ```js
 {
-    /** if it was offered for free by the GM */
-    forceFree: boolean;
-    level: number;
-    name: string;
-    /** price before filter ratio was applied */
-    originalPrice: CoinsPF2e;
-    quantity: number;
-    /** the merchant */
-    seller: LootPF2e;
-    serviceRatio: number | null;
-    /** price after filter ratio was applied */
-    usedPrice: CoinsPF2e | null;
+  /** if it was offered for free by the GM */
+  forceFree: boolean;
+  level: number;
+  name: string;
+  /** price before filter ratio was applied */
+  originalPrice: CoinsPF2e;
+  quantity: number;
+  /** the merchant */
+  seller: LootPF2e;
+  serviceRatio: number | null;
+  /** price after filter ratio was applied */
+  usedPrice: CoinsPF2e | null;
 }
 ```
 
@@ -109,7 +109,7 @@ game.toolbelt?.api.betterMerchant = {
      * run the merchant buy filters against the list of items provided
      * returns a new list containing the items the merchant is willing to buy and at which price
      */
-    testItemsForMerchant: (merchant: ActorPF2e, items: ItemPF2e[]) => TestItemData[],
+    testItemsForMerchant(merchant: ActorPF2e, items: ItemPF2e[]): TestItemData[],
 }
 ```
 

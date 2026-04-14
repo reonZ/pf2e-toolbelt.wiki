@@ -4,11 +4,11 @@
 
 This feature lets you create an improvised weapon on the fly with a simple click. The following are automatically set to the weapon for convenience:
 
--   `Simple` category
--   `d4 bludgeoning` damage
--   `improvised` other tag (this takes care of the "–2 item penalty to attack rolls")
--   `Thrown 10ft.` trait
--   `Hands 1+` usage
+- `Simple` category
+- `d4 bludgeoning` damage
+- `improvised` other tag (this takes care of the "–2 item penalty to attack rolls")
+- `Thrown 10ft.` trait
+- `Hands 1+` usage
 
 > [!NOTE]
 > The item sheet for the weapon will also be opened directly to the `Details` tab on creation so you can make any adjustments right away.
@@ -34,13 +34,13 @@ When clicking on the `Merge Items` button, the module will process all the `Equi
 
 The module test the current data of each item to see if any changes have been made compared to the original source item. The following data are excluded from the difference check as they would almost always have changed during playtime:
 
--   `_id`
--   `_stats`
--   `ownership`
--   `system.equipped`
--   `system.identification`
--   `system.quantity`
--   `system.uses.value`
+- `_id`
+- `_stats`
+- `ownership`
+- `system.equipped`
+- `system.identification`
+- `system.quantity`
+- `system.uses.value`
 
 # Settings
 
@@ -63,3 +63,12 @@ Add a merge button in the inventory tab to merging stacks of items.
 ## Allow Item Split 👤
 
 Click on the item quantity number in an actor sheet to split it into multiple entries.
+
+# API
+
+```js
+game.toolbelt?.api.betterInventory = {
+    mergeItems(actor: ActorPF2e, btn?: HTMLButtonElement | HTMLAnchorElement): Promise<void>;
+    splitItem(item: Maybe<ItemPF2e>): Promise<void>;
+};
+```

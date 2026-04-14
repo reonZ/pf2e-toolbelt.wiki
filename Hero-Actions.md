@@ -14,8 +14,8 @@ This feature integrates and automates the `Hero Deck` actions into the PF2e syst
 
 When the `Hero Set Variant` setting is set to `0`, the module forces characters to have a single hero action per hero point:
 
--   if they have more points than actions, they will be asked to `draw` as many actions as needed to reach their hero points value.
--   if they have more actions than points, they will be required to `discard` the excess of actions they currently have.
+- if they have more points than actions, they will be asked to `draw` as many actions as needed to reach their hero points value.
+- if they have more actions than points, they will be required to `discard` the excess of actions they currently have.
 
 ## Count Variant
 
@@ -65,31 +65,31 @@ Make the message generated when drawing hero actions private instead. If enabled
 ```js
 game.toolbelt?.api.heroActions = {
     /** can characters trade actions with each others */
-    canTrade: () => boolean,
+    canTrade(): boolean,
     /** remove the provided hero actions from the character */
-    discardHeroActions: (actor: CharacterPF2e, uuids: string[] | string) => void,
+    discardHeroActions(actor: CharacterPF2e, uuids: string[] | string): void,
     /** draw the hero actions for this character */
-    drawHeroActions: (actor: CharacterPF2e) => Promise<void>,
+    drawHeroActions(actor: CharacterPF2e): Promise<void>,
     /** returns the hero actions table that is used by the module */
-    getDeckTable: () => Promise<RollTable | undefined>,
+    getDeckTable(): Promise<RollTable | undefined>,
     /** returns the name and description of this action */
-    getHeroActionDetails: (uuid: string) => Promise<HeroActionDetails | undefined>,
+    getHeroActionDetails(uuid: string): Promise<HeroActionDetails | undefined>,
     /** gets the list of hero actions on this character */
-    getHeroActions: (actor: CharacterPF2e) => HeroAction[],
+    getHeroActions(actor: CharacterPF2e): HeroAction[],
     /** get the data needed to render the hero actions UI in a foundry application */
-    getHeroActionsTemplateData: (actor: CharacterPF2e) => HeroActionsTemplateData | undefined,
+    getHeroActionsTemplateData(actor: CharacterPF2e): HeroActionsTemplateData | undefined,
     /** opens a menu to give hero actions to this character */
-    giveHeroActions: (actor: CharacterPF2e) => Promise<void>,
+    giveHeroActions(actor: CharacterPF2e): Promise<void>,
     /** opens a menu to discard all the actions from the world's characters */
-    removeHeroActions: () => Promise<void>,
+    removeHeroActions(): Promise<void>,
     /** sends a character's hero action description to chat */
-    sendActionToChat: (actor: CharacterPF2e, uuid: string) => Promise<void>,
+    sendActionToChat(actor: CharacterPF2e, uuid: string): Promise<void>,
     /** initiate a hero action trade for the character */
-    tradeHeroAction: (actor: CharacterPF2e) => Promise<void>,
+    tradeHeroAction(actor: CharacterPF2e): Promise<void>,
     /** use the specified hero action on the character */
-    useHeroAction: (actor: CharacterPF2e, uuid: string) => Promise<void>,
+    useHeroAction(actor: CharacterPF2e, uuid: string): Promise<void>,
     /** does this world use the action count variant */
-    usesCountVariant: () => boolean,
+    usesCountVariant(): boolean,
 }
 ```
 

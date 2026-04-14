@@ -6,11 +6,11 @@ Helps you manage the unidentified items. It indicates which items have already b
 
 Each item row has a series of control icons:
 
--   Open the actor sheet of the item's owner (different icons representing different actor types)
--   Open the item's sheet to edit it
--   ~~Misidentify the item~~
--   Identity/mystify the item directly
--   Post skill checks to chat/send item to chat
+- Open the actor sheet of the item's owner (different icons representing different actor types)
+- Open the item's sheet to edit it
+- ~~Misidentify the item~~
+- Identity/mystify the item directly
+- Post skill checks to chat/send item to chat
 
 ## Automatically identify known items
 
@@ -66,11 +66,11 @@ Should players be able to request identification of items.
 ```js
 game.toolbelt?.api.identify = {
     /** open the identification application if you are a GM */
-    openTracker: (item?: ItemPF2e) => void,
+    openTracker(item?: ItemPF2e): void,
     /**
      * sends an identification request to the GM for that item
      * @param skipNotify do not display a request notification back to the user
      */
-    requestIdentify: (item: ItemPF2e, skipNotify?: boolean) => void,
+    requestIdentify(item: ItemPF2e, skipNotify?: boolean): void,
 }
 ```
