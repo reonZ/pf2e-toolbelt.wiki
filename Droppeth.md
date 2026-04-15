@@ -8,9 +8,6 @@ To manage this feature, the module creates a `Loot` actor (and then a token) to 
 > [!IMPORTANT]
 > This feature requires a GM to be online to function.
 
-> [!NOTE]
-> This makes use of the [With Container Content](https://github.com/reonZ/pf2e-toolbelt/wiki/Better-Trade#with-container-content-) setting.
-
 # Settings
 
 ## Enabled 🌎

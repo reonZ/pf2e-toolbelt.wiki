@@ -45,9 +45,9 @@ If the end of the list is reached without any matching filter, then the merchant
 
 The `Sell Filters` column represents the items the merchant is willing to sell to the players.
 
-The `Buy Filters` columns represents the items the merchant is willing to buy from the players. If any `Treasure` item reaches the `Default` filter, it will automatically bought for its full price instead of using the filter price ratio.
+The `Buy Filters` columns represents the items the merchant is willing to buy from the players. If any `Treasure` item reaches the `Default` filter, it will automatically be bought for its full price instead of using the filter price ratio.
 
-The `Service Filters` columns represents the services the merchant is will to provide to he players.
+The `Service Filters` columns represents the services the merchant is willing to provide to he players.
 
 > [!NOTE]
 > The price of items/services in the merchant's inventory will be colored in green/red if it is cheaper or more expensive respectively due to a filter affecting them.
