@@ -95,6 +95,18 @@ The system generates two types of those:
 
 <a name="only-details"><sup>[1]</sup></a> The message can actually have more than just the inline link: a flavor text or a preceding label to the link. Those are not only taken into account but also reused to generate the new layout.
 
+## Template Helper
+
+![](./images/targetHelper/template.webp)
+
+Whenever a region (with a system context) is placed on the board, a new popup window will show up and let you select which tokens to target.
+
+> [!NOTE]
+> When using the `Target` or `Cancel` buttons on the popup, the current state of the `Remove Template` option will be used while clicking on the `x` button to close the popup will not.
+
+> [!TIP]
+> You can hold the `Ctrl` key before creating the template to skip this feature.
+
 # Settings
 
 ## Enabled 🌎 🔃
@@ -113,6 +125,10 @@ Upgrades the simple inline save messages into something that can be used by the 
 
 Reduce the size of damage buttons for the extra targets.
 
+## Template Helper 👤 ✅
+
+When placing a template on the board, a new dialog will show up allowing you to target all the tokens inside it.
+
 # API
 
 ```js
@@ -121,6 +137,16 @@ game.toolbelt?.api.targetHelper = {
     getMessageTargets(message: ChatMessagePF2e): string[],
     /** override the current target uuids of the message */
     setMessageFlagTargets(updates: Record<string, any>, targets: string[] ): Record<string, any>
+}
+```
+
+## Skip Template popu
+
+A third party creating a region wanting to skip this feature can add the following flag to the region at creation:
+
+```js
+{
+    "flags.pf2e-toolbelt.targetHelper.skip": true
 }
 ```
 
