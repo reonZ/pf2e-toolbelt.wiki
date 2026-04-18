@@ -140,7 +140,7 @@ game.toolbelt?.api.targetHelper = {
 }
 ```
 
-## Skip Template popu
+## Skip Template Popup
 
 A third party creating a region wanting to skip this feature can add the following flag to the region at creation:
 
