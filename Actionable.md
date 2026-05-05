@@ -87,11 +87,11 @@ The rule element format is as follow:
 }
 ```
 
-> [!NOTE]
-> Virtual actions can be affected by some rule elements (e.g. `AdjustModifier`, `ItemAlteration`)
+> [!CAUTION]
+> The virtual data is kept inside the `Actionable` RE itself, it is auto generated once the item is saved, you should not touch the `data` property inside the RE. This also means that literally no data will linger in the actor or the item if you decide to remove the RE.
 
 > [!NOTE]
-> The virtual data is kept inside the `Actionable` RE itself, it is auto generated once the item is saved, you should not touch the `data` property inside the RE. This also means that literally no data will linger in the actor or the item if you decide to remove the RE.
+> Virtual actions can be affected by some rule elements (e.g. `AdjustModifier`, `ItemAlteration`)
 
 ## Virtual Spells
 
@@ -127,11 +127,17 @@ The rule element format is as follow with only the `key` and `uuid` required:
 > [!IMPORTANT]
 > The module has to go beyond what the system normally do, it creates a virtual `consumable` to host the spell. Because it is virtual, it cannot be accessed using `actor.items` or `actor.itemTypes.consumable`.
 
+> [!CAUTION]
+> The virtual data is kept inside the `ItemCast` RE itself, it is auto generated once the item is saved, you should not touch the `data` property inside the RE. This also means that literally no data will linger in the actor or the item if you decide to remove the RE.
+
 > [!NOTE]
 > While it can be added to any item in your world/compendiums, the RE will only be active if the item is in a `Character` inventory.
 
 > [!NOTE]
 > The module prevents the user from casting any virtual spell if the parent item isn't equipped/invested.
+
+> [!TIP]
+> The `dc` and `max` properties can use a resolveable string (e.g. `"10+@actor.level"`) instead of a plain number
 
 > [!TIP]
 > If you provide a `rank` value to a `cantrip`, the module will override the default autoscaling behavior.
