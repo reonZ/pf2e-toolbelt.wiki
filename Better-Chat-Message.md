@@ -1,6 +1,8 @@
+## Merge Damage
+
 This feature allows you to merge a damage message with another one that precedes it. It will merge damages of the same type into a single instance for the purpose of `Immunities/Weaknesses/Resistances`.
 
-![](./images/mergeDamages/merged.webp)
+![](./images/betterChat/merged.webp)
 
 - The module will look for a matching message among the 5 preceding the current one.
 - The other message must have the same origin actor
@@ -14,7 +16,7 @@ This feature allows you to merge a damage message with another one that precedes
 
 ## Inject Damage
 
-![](./images/mergeDamages/inject.webp)
+![](./images/betterChat/inject.webp)
 
 You can also inject damage instead directly into a previous message without merging both messages together. This leaves the older message intact and only merge the damage instances into it.
 
@@ -33,10 +35,14 @@ Adds a button to damage messages allowing them to be merged with other damage me
 
 Adds a button to damage messages allowing them to be injected to a previous damage message.
 
+## Damage Indicator 👤
+
+Adds a colored display on damage messages showing how well you rolled compared to the min/max values.
+
 # API
 
 ```javascript
-game.toolbelt?.api.mergeDamage = {
+game.toolbelt?.api.betterChat = {
     injectDamageMessage(
         targetMessage: ChatMessagePF2e,
         originMessage: ChatMessagePF2e,
