@@ -46,12 +46,20 @@ game.toolbelt?.api.betterChat = {
     injectDamageMessage(
         previousMessage: ChatMessagePF2e,
         currentMessage: ChatMessagePF2e,
-        options?: Omit<mergeDamage.MergeOptions, "targetMerge">,
+        options?: Omit<MergeOptions, "targetMerge">,
     ): Promise<{ rolls: RollJSON[] } | undefined>,
     mergeDamageMessages(
         previousMessage: ChatMessagePF2e,
         currentMessage: ChatMessagePF2e,
-        options?: mergeDamage.MergeOptions,
+        options?: MergeOptions,
     ): Promise<ChatMessagePF2e | undefined>,
 }
+
+type MergeType = "full" | "half" | "double"
+
+type MergeOptions = {
+    originMerge?: MergeType;
+    targetMerge?: MergeType;
+    updateMessages?: boolean;
+};
 ```
