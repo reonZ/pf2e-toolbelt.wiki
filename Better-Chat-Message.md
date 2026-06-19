@@ -44,13 +44,13 @@ Adds a colored display on damage messages showing how well you rolled compared t
 ```javascript
 game.toolbelt?.api.betterChat = {
     injectDamageMessage(
-        targetMessage: ChatMessagePF2e,
-        originMessage: ChatMessagePF2e,
+        previousMessage: ChatMessagePF2e,
+        currentMessage: ChatMessagePF2e,
         options?: Omit<mergeDamage.MergeOptions, "targetMerge">,
     ): Promise<{ rolls: RollJSON[] } | undefined>,
     mergeDamageMessages(
-        targetMessage: ChatMessagePF2e,
-        originMessage: ChatMessagePF2e,
+        previousMessage: ChatMessagePF2e,
+        currentMessage: ChatMessagePF2e,
         options?: mergeDamage.MergeOptions,
     ): Promise<ChatMessagePF2e | undefined>,
 }
