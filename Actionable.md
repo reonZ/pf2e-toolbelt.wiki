@@ -110,6 +110,7 @@ The rule element format is as follow with only the `key` and `uuid` required:
   "dc": 15,
   "max": 1,
   "rank": 1,
+  "recharge": true,
   "statistic": "kineticist",
   "tradition": "arcane"
 }
@@ -144,6 +145,9 @@ The rule element format is as follow with only the `key` and `uuid` required:
 
 > [!TIP]
 > You can override the generated spellcasting entry `attribute` and `tradition` by providing them in the RE.
+
+> [!TIP]
+> Set `recharge` to `false` to prevent the spell from recovering charges during long-rest
 
 ![](./images/actionable/generate-cast.webp)
 
