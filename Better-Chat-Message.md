@@ -8,7 +8,7 @@ This feature allows you to merge a damage message with another one that precedes
 - The other message must have the same origin actor
 - The other message must have the same target(s) (including targets from the [Target Helper](https://github.com/reonZ/pf2e-toolbelt/wiki/Target-Helper) tool)
 
-> [!IMPORTANT]
+> [!WARNING]
 > This feature will mess up with `Immunity to Critical Hits` automation as it is not possible to have a damage be both critical and non-critical. The take on the matter is to simply never flag merged damage as `critical` and it is on the user applying the damage to manually do the subtraction.
 
 > [!NOTE]
