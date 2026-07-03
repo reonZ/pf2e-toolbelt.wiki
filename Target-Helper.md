@@ -125,6 +125,13 @@ Upgrades the simple inline save messages into something that can be used by the 
 
 Reduce the size of damage buttons for the extra targets.
 
+## Expend Ammo Button 👤 ✅
+
+Add a button in area related messages to expend ammunitions/grenades.
+
+> [!NOTE]
+> Once used, the button is disabled and the feature cannot be interacted with further. So only use it after you made sure to validate your targets in the case of `Auto Fire`.
+
 ## Template Helper 👤 ✅
 
 When placing a template on the board, a new dialog will show up allowing you to target all the tokens inside it.
