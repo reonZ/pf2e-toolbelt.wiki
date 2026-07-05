@@ -90,6 +90,9 @@ The rule element format is as follow:
 > [!CAUTION]
 > The virtual data is kept inside the `Actionable` RE itself, it is auto generated once the item is saved, you should not touch the `data` property inside the RE. This also means that literally no data will linger in the actor or the item if you decide to remove the RE.
 
+> [!CAUTION]
+> Virtual action containing `Self-Applied Effect` will automatically have their effect applied even if you don't have the `Auto Self-Applied` setting enabled.
+
 > [!NOTE]
 > Virtual actions can be affected by some rule elements (e.g. `AdjustModifier`, `ItemAlteration`)
 
