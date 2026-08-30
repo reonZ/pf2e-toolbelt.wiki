@@ -160,6 +160,15 @@ You can fill the missing data in the popup window (here, it would require you to
 
 # Settings
 
+## All Actionable 🌎
+
+This feature makes all actions have the `Use` button in sheets.
+
+It also make actions make using the `Use` button add an extra roll-option to differentiate it from simply sending the action to chat.
+
+> [!NOTE]
+> The added roll-option is `origin:action:slug:use-action` and can be found in the `flags.system.origin.rollOptions`
+
 ## Action Macro 🌎
 
 Adds a way to link a macro to actions/feats.
