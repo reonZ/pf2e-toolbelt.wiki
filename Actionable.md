@@ -1,3 +1,23 @@
+## All Actionable 🌎
+
+This feature first makes all actions have the `Use` button in the different system sheets. This provide consistency across all actions.
+
+When using the `Use` button of an action, the message generated will include an extra roll-option in its data,
+allowing third parties (i.e. automation modules) to use it to distinguish an actual use from a plain send-to-chat.
+
+The feature also adds an extra property to the `options` argument of `AbilityItemPF2e#toMessage` & `FeatPF2e#toMessage`
+to directly add the roll-option inside the generated message:
+
+```js
+item.toMessage(event, { actualUse: true });
+```
+
+> [!IMPORTANT]
+> Crafting related actions as well as actions used from the hotbar shortcuts will not receive the extra roll-option due to system limitations.
+
+> [!NOTE]
+> The added roll-option is `origin:action:slug:use-action` and can be found in `flags.system.origin.rollOptions`.
+
 ## Action Macro
 
 ![](./images/actionable/action-macro.webp)
@@ -166,9 +186,6 @@ This feature makes all actions have the `Use` button in sheets.
 
 It also make actions make using the `Use` button add an extra roll-option to differentiate it from simply sending the action to chat.
 
-> [!NOTE]
-> The added roll-option is `origin:action:slug:use-action` and can be found in the `flags.system.origin.rollOptions`
-
 ## Action Macro 🌎
 
 Adds a way to link a macro to actions/feats.
@@ -213,6 +230,7 @@ game.toolbelt?.api.actionable = {
     getVirtualActionsData(actor: ActorPF2e): Record<string, VirtualActionData>,
     getVirtualSpellData(actor: ActorPF2e, id: string): VirtualSpellData | undefined,
     getVirtualSpellcastingData(actor: ActorPF2e, id: string): VirtualSpellData | undefined,
+    messageHasUseActionOption(message: ChatMessagePF2e, withSettingCheck: boolean = true): boolean,
     rechargeVirtualSpell: (
         parent: PhysicalItemPF2e<CharacterPF2e>,
         ruleIndex: number,
@@ -237,37 +255,37 @@ game.toolbelt?.api.actionable = {
 
 ```js
 type VirtualActionData = {
-    data: ActionableData;
-    parent: PhysicalItemPF2e<CharacterPF2e>;
-    ruleIndex: number;
+    data: ActionableData,
+    parent: PhysicalItemPF2e<CharacterPF2e>,
+    ruleIndex: number,
 };
 
 type VirtualSpellData = {
-    attribute: "str" | "dex" | "con" | "int" | "wis" | "cha" | null | undefined;
-    dc: number | null | undefined;
-    max: number | null | undefined;
-    statistic: string | null | undefined;
-    tradition: "arcane" | "divine" | "occult" | "primal" | null | undefined;
-    entryId: string;
-    item: ConsumablePF2e<CharacterPF2e>;
-    parent: PhysicalItemPF2e<CharacterPF2e>;
-    ruleIndex: number;
-    spellId: string;
-    value: number | undefined;
+    attribute: "str" | "dex" | "con" | "int" | "wis" | "cha" | null | undefined,
+    dc: number | null | undefined,
+    max: number | null | undefined,
+    statistic: string | null | undefined,
+    tradition: "arcane" | "divine" | "occult" | "primal" | null | undefined,
+    entryId: string,
+    item: ConsumablePF2e<CharacterPF2e>,
+    parent: PhysicalItemPF2e<CharacterPF2e>,
+    ruleIndex: number,
+    spellId: string,
+    value: number | undefined,
 };
 
 type ItemCastRuleSourceData = {
-    attribute?: "str" | "dex" | "con" | "int" | "wis" | "cha" | null;
-    dc?: number | null;
-    max?: number | null;
-    rank?: OneToTen | null;
-    statistic?: string | null;
-    tradition?: "arcane" | "divine" | "occult" | "primal" | null;
+    attribute?: "str" | "dex" | "con" | "int" | "wis" | "cha" | null,
+    dc?: number | null,
+    max?: number | null,
+    rank?: OneToTen | null,
+    statistic?: string | null,
+    tradition?: "arcane" | "divine" | "occult" | "primal" | null,
 };
 
 type ActionableData = {
-    frequency?: number;
-    id: string;
-    sourceId: ItemUUID;
+    frequency?: number,
+    id: string,
+    sourceId: ItemUUID,
 };
 ```
