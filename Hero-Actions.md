@@ -97,12 +97,12 @@ game.toolbelt?.api.heroActions = {
 type HeroAction = {
     uuid: DocumentUUID,
     name: string,
-};
+}
 
 type HeroActionDetails = {
     name: string,
     description: string,
-};
+}
 
 type HeroActionsTemplateData = {
     actions: HeroAction[],
@@ -112,5 +112,5 @@ type HeroActionsTemplateData = {
     canUse: boolean,
     canTrade: boolean | 0,
     diff: number,
-};
+}
 ```

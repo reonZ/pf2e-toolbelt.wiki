@@ -61,8 +61,8 @@ game.toolbelt?.api.betterChat = {
 type MergeType = "full" | "half" | "double"
 
 type MergeOptions = {
-    originMerge?: MergeType;
-    targetMerge?: MergeType;
-    updateMessages?: boolean;
-};
+    originMerge?: MergeType,
+    targetMerge?: MergeType,
+    updateMessages?: boolean,
+}
 ```

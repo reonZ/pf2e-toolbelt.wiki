@@ -42,5 +42,5 @@ type DroppethOptions = {
     x: number,
     y: number,
     quantity?: number,
-};
+}
 ```

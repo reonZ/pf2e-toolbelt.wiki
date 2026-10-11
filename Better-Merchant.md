@@ -81,17 +81,17 @@ The service buyer is forwarded to the macro as the `actor` parameter as well as 
 ```js
 {
   /** if it was offered for free by the GM */
-  forceFree: boolean;
-  level: number;
-  name: string;
+  forceFree: boolean,
+  level: number,
+  name: string,
   /** price before filter ratio was applied */
-  originalPrice: CoinsPF2e;
-  quantity: number;
+  originalPrice: CoinsPF2e,
+  quantity: number,
   /** the merchant */
-  seller: LootPF2e;
-  serviceRatio: number | null;
+  seller: LootPF2e,
+  serviceRatio: number | null,
   /** price after filter ratio was applied */
-  usedPrice: CoinsPF2e | null;
+  usedPrice: CoinsPF2e | null,
 }
 ```
 
@@ -117,5 +117,5 @@ game.toolbelt?.api.betterMerchant = {
 type TestItemData = {
     buyPrice: CoinsPF2e,
     item: PhysicalItemPF2e,
-};
+}
 ```

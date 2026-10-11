@@ -55,12 +55,12 @@ The following are forwarded to the macro for you to use:
 
 ```js
 interface CastOptions {
-    slotId?: number;
+    slotId?: number,
     /** The rank at which to cast the spell */
-    rank?: OneToTen;
-    consume?: boolean;
-    message?: boolean;
-    rollMode?: RollMode;
+    rank?: OneToTen,
+    consume?: boolean,
+    message?: boolean,
+    rollMode?: RollMode,
 }
 ```
 
@@ -258,7 +258,7 @@ type VirtualActionData = {
     data: ActionableData,
     parent: PhysicalItemPF2e<CharacterPF2e>,
     ruleIndex: number,
-};
+}
 
 type VirtualSpellData = {
     attribute: "str" | "dex" | "con" | "int" | "wis" | "cha" | null | undefined,
@@ -272,7 +272,7 @@ type VirtualSpellData = {
     ruleIndex: number,
     spellId: string,
     value: number | undefined,
-};
+}
 
 type ItemCastRuleSourceData = {
     attribute?: "str" | "dex" | "con" | "int" | "wis" | "cha" | null,
@@ -281,11 +281,11 @@ type ItemCastRuleSourceData = {
     rank?: OneToTen | null,
     statistic?: string | null,
     tradition?: "arcane" | "divine" | "occult" | "primal" | null,
-};
+}
 
 type ActionableData = {
     frequency?: number,
     id: string,
     sourceId: ItemUUID,
-};
+}
 ```

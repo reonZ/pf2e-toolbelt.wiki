@@ -10,7 +10,7 @@ This tool add target rows to different messages to handle inline save rolls and 
 > You can drop foundry items (i.e. conditions, effects, equipment) on a target row header to simulate the behavior of dropping it on the token itself.
 
 > [!TIP]
-> You can also [Click] on a target header to select the token and `[Double Click]` to open its sheet. Hovering over it will highlight the associated token in the scene.
+> You can also `[Click]` on a target header to select the token and `[Double Click]` to open its sheet. Hovering over it will highlight the associated token in the scene.
 
 ## Saves
 
@@ -169,7 +169,7 @@ type RollSaveHook = {
     rollMessage: ChatMessagePF2e,
     target: TokenDocumentPF2e,
     data: SaveRollData,
-};
+}
 
 // hook: "pf2e-toolbelt.rerollSave"
 type RerollSaveHook = {
@@ -179,7 +179,7 @@ type RerollSaveHook = {
     message: ChatMessagePF2e,
     target: TokenDocumentPF2e,
     data: SaveRollData,
-};
+}
 
 type SaveRollData = {
     die: number,
@@ -199,5 +199,5 @@ type SaveRollData = {
     success: DegreeOfSuccessString,
     unadjustedOutcome?: DegreeOfSuccessString | null,
     value: number,
-};
+}
 ```

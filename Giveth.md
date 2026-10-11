@@ -33,6 +33,6 @@ game.toolbelt?.api.giveth = {
      * return 'true' if the user can drop the effect on the actor
      * this encompass regular foundry/system and giveth specific drop rights
      */
-    canDropEffectOnActor: (item: ItemPF2e, actor: ActorPF2e) => boolean;
+    canDropEffectOnActor: (item: ItemPF2e, actor: ActorPF2e) => boolean
 }
 ```

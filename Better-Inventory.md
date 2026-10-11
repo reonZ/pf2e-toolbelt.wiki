@@ -68,7 +68,7 @@ Click on the item quantity number in an actor sheet to split it into multiple en
 
 ```js
 game.toolbelt?.api.betterInventory = {
-    mergeItems(actor: ActorPF2e, btn?: HTMLButtonElement | HTMLAnchorElement): Promise<void>;
-    splitItem(item: Maybe<ItemPF2e>): Promise<void>;
-};
+    mergeItems(actor: ActorPF2e, btn?: HTMLButtonElement | HTMLAnchorElement): Promise<void>,
+    splitItem(item: Maybe<ItemPF2e>): Promise<void>,
+}
 ```

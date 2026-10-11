@@ -87,8 +87,8 @@ Enables this feature in your world
 
 ```javascript
 game.toolbelt?.api.shareData = {
-    getMasterInMemory(actor: CreaturePF2e): CreaturePF2e | undefined;
-    getSlavesInMemory(actor: CreaturePF2e, idOnly: false): CreaturePF2e[];
-    getSlavesInMemory(actor: CreaturePF2e, idOnly?: true): Set<ActorUUID> | undefined;
+    getMasterInMemory(actor: CreaturePF2e): CreaturePF2e | undefined,
+    getSlavesInMemory(actor: CreaturePF2e, idOnly: false): CreaturePF2e[],
+    getSlavesInMemory(actor: CreaturePF2e, idOnly?: true): Set<ActorUUID> | undefined,
 }
 ```
