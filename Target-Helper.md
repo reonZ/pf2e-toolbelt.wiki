@@ -1,7 +1,7 @@
 This tool add target rows to different messages to handle inline save rolls and damage applications directly to the targets.
 
 > [!IMPORTANT]
-> This tool requires a GM to be online to function.
+> This tool requires a GM to be online to function. All the message updates are going through the active GM using a queue system to make sure everything is done properly even if multiple users are rolling at the same time, or if high latency and/or the use of the `Dice So Nice!` module are involved.
 
 > [!NOTE]
 > A `Set Target` button is added to the message to add all the currently targeted tokens as targets for the message, this replace any target existing in the message. Any save rolled or damage already applied will remain in the message.
@@ -112,6 +112,10 @@ Whenever a region (with a system context) is placed on the board, a new popup wi
 ## Enabled 🌎 🔃
 
 Enable the 'Target Helper' feature in your world.
+
+## Immediate 'Dice So Nice!' 🌎
+
+Do not wait for 3D dice animations of save check rolls to finish before updating the message.
 
 ## Add Targets to Messages 👤 ✅
 

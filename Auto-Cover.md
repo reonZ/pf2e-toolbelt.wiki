@@ -1,7 +1,7 @@
 This tool automatically adds cover to targets when an attack is rolled for the purpose of the attack only.
 
 > [!NOTE]
-> The module will automatically handle the `Aim-Aiding` armor rune functionality.
+> The module will automatically handle the `Aim-Aiding` armor rune functionality as well as the `Phalanx Formation` feat.
 
 > [!NOTE]
 > Creatures will provide `standard` cover if they are two size large than both the `origin` and `target` creatures.
