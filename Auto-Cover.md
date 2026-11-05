@@ -1,7 +1,8 @@
-This tool automatically adds cover to targets when an attack is rolled for the purpose of the attack only.
-Automatic covers are calculated in a 3D space and make use of a custom implementation instead of foundry's 2D computation.
+This tool handles cover for attack checks, area-effect `Reflex` based save checks as well as `Hide`, `Sneak` and `Avoid Notice` stealth skill action checks. Though there is no way to automate calculation for the `Reflex` skill checks so this requires manual override in the modifiers window.
 
-It handles attack checks, area-effect `Reflex` based save checks as well as `Hide`, `Sneak` and `Avoid Notice` stealth skill action checks. Though there is no way to automate calculation for the `Reflex` skill checks so this requires manual override in the modifiers window.
+Nothing done by this tool is persistent, everything is calculated on the fly and updated when the check roll is resolved.
+
+Covers are calculated in a 3D space and make use of a custom implementation instead of foundry's 2D computation.
 
 > [!NOTE]
 > The module will automatically handle the `Aim-Aiding` armor rune functionality as well as the `Phalanx Formation` feat.
