@@ -1,4 +1,4 @@
-This feature allows any user to drop items directly on the board from an actor sheet, the world sidebar or a compendium. To trigger this feature, user must hold the bound keybind (default`[Ctrl]`) before starting to drag the item.
+This feature allows any user to drop items directly on the board from an actor sheet, the world sidebar or a compendium.
 
 To manage this feature, the module creates a `Loot` actor (and then a token) to host the dropped items, if only one item (independent of its `Quantity`) is present in the actor, the actor's image and name will reflect the ones from the item ; If more than one item is present, a generic image and name will be used instead.
 
@@ -7,6 +7,9 @@ To manage this feature, the module creates a `Loot` actor (and then a token) to 
 
 > [!IMPORTANT]
 > This feature requires a GM to be online to function.
+
+> [!NOTE]
+> If you drop an item on top of a token on the scene, the module will ask you if you want to give the item to the actor or doppeth it on the floor.
 
 # Settings
 
@@ -20,12 +23,6 @@ Should the dropped item emit light.
 
 > [!NOTE]
 > Tokens emit light only if a single item is present in the actor's inventory.
-
-# Keybinds
-
-## Droppeth Modifier (Ctrl)
-
-Key held when dropping an item on the ground.
 
 # API
 

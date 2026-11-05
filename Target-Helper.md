@@ -104,6 +104,9 @@ Whenever a region (with a system context) is placed on the board, a new popup wi
 > [!NOTE]
 > When using the `Target` or `Cancel` buttons on the popup, the current state of the `Remove Template` option will be used while clicking on the `x` button to close the popup will not.
 
+> [!NOTE]
+> If the template originates from a message, the targets will automatically be added to it.
+
 > [!TIP]
 > You can hold the `Ctrl` key before creating the template to skip this feature.
 

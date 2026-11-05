@@ -1,4 +1,7 @@
 This tool automatically adds cover to targets when an attack is rolled for the purpose of the attack only.
+Automatic covers are calculated in a 3D space and make use of a custom implementation instead of foundry's 2D computation.
+
+It handles attack checks, area-effect `Reflex` based save checks as well as `Hide`, `Sneak` and `Avoid Notice` stealth skill action checks. Though there is no way to automate calculation for the `Reflex` skill checks so this requires manual override in the modifiers window.
 
 > [!NOTE]
 > The module will automatically handle the `Aim-Aiding` armor rune functionality as well as the `Phalanx Formation` feat.
@@ -7,49 +10,73 @@ This tool automatically adds cover to targets when an attack is rolled for the p
 > Creatures will provide `standard` cover if they are two size large than both the `origin` and `target` creatures.
 
 > [!TIP]
-> You can hold the `Alt` key to display live auto-cover highlights between your selections and targets
+> You can hold the `Alt` key to display live auto-cover highlights between your selections and targets.
+
+> [!TIP]
+> You can set wall options on a per-wall basis directly in a wall config menu.
 
 # Walls Cover
 
-## Center to Center
+Walls directly pull the level's (they exist in) ranges to set their bottom and top positions on the z-axis. An wall edge is converted into a 3D plane against which rays are tested for intersection.
 
-Test for intersection from a single line between the center of both tokens.
+Note that while the module only tests walls that need to be tested, using spread points exponentially increases the number of tests for each wall plane:
 
-## Center to Spread
+- a single test per wall edge when using center for both the origin and target.
+- Up to 8 tests per wall edge when using spread for either one of them.
+- Up to 64 tests per wall edge when using spread for both.
 
-Test for intersections between the center of the origin token and four spread points in the target token.
-The points are placed in similar pattern as the four corners at 75% from the center.
+> [!NOTE]
+> When using spread points, the module looks for a single ray that does **not** intersect, in which case it completely eliminates the wall from being an obstacle.
 
-## Center to Corners
+# Creatures Cover
 
-Test for intersections between the center of the origin token and the four corners of the target token.
+Tokens make use of their elevation and depth to set their bottom and top positions on the z-axis. The later being calculated simply by considering the token a cube unless they are vehicles, in which case they will use the system's value.
 
-## Corners to Center
-
-Test for intersections between the four corners of the origin token and the center of the target token.
-If at least one of them does not intersect, no cover is added.
+Each token edge is converted into a 3D face against which a single ray is tested for intersection. If using the `Intersect 2 opposite sides` setting, then faces will be tested in pairs.
 
 # Cover Override
 
 ![](./images/autoCover/override.webp)
 
-You can override any cover on a target using the newly added `Override Cover` select in the `Check Modifiers` dialog.
+You can override any cover using the newly added `Override Cover` select in the `Check Modifiers` dialog.
+
+- When rolling an attack check, the cover effect is tested/added to the target to modify its AC.
+- When rolling a save/skill check, the cover effect is added to the roller and the modifier is added/updated.
 
 # Settings
 
-## Walls Cover 🌎 (Disabled)
+## Cover Mode 🌎 (Disabled)
 
-Should target creatures receive `standard` cover when the path between them and their attacker is intersected by a wall.
-The center of each creatures will always be tested.
+This is the setting to enable the feature. When set to manual, the module will not calculate any cover for you but you can still set it in the modifiers popup window.
 
-## Creatures Cover 🌎 (Disabled)
+## [Wall] Origin Spread 🌎 (0)
 
-Should creatures provide `lesser` cover when an attack is rolled.
+Spread the center of the token into 8 points moving towards the corners. Only use the center at '0' and reach the corners at '0.5'.
 
-## Skip Dead Creatures 🌎 ✅
+## [Wall] Target Spread 🌎 (0)
+
+Spread the center of the token into 8 points moving towards the corners. Only use the center at '0' and reach the corners at '0.5'.
+
+## [Wall] Default Mode 🌎 (Cover if Movement)
+
+The default mode for walls. When 'Cover if Movement' is selected, the wall will provide cover if it also restricts movement.
+
+## [Wall] Default Level 🌎 (standard)
+
+The default level of cover a wall provides.
+
+## [Creature] Intersection Mode 🌎 (Intersect any side)
+
+Which sides are used when testing if a token is an obstacle.
+
+## [Creature] Intersection Scale 🌎 (1)
+
+Scale ratio for tokens tested as obstacles. Lower than '1' value will shrink the tokens' hitbox.
+
+## [Creature] Skip Dead 🌎 ✅
 
 Should dead creatures not provide cover.
 
-## Skip Prone Creatures 🌎 ✅
+## [Creature] Skip Prone 🌎 ✅
 
 Should prone creatures not provide cover.
