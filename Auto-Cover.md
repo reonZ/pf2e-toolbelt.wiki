@@ -116,11 +116,26 @@ game.toolbelt?.api.autoCover =  {
    ) => WallCollision | undefined,
 }
 
+type TestWallCollisionOptions = {
+    debug?: boolean;
+    originSpread?: number;
+    targetSpread?: number;
+};
+
+type TestCreaturesCoverOptions = {
+    context?: CheckCheckContext;
+    debug?: boolean;
+    mode?: CreatureMode;
+    sideScale?: number;
+    skipDead?: boolean;
+    skipProne?: boolean;
+};
+
 type BaseCollision = {
     intersects: Vector[];
     range: [number, number];
     rays: [Vector, Vector][];
-    triangle: Triangle;
+    triangle: [Vector, Vector, Vector];
 }
 
 type CreatureCollisions = BaseCollision[] & {
@@ -136,9 +151,16 @@ type WallLevel = "lesser" | "standard" | "greater"
 type WallMode = "none" | "move" | "normal"
 
 /** full details {@link https://github.com/reonZ/pf2e-toolbelt/blob/master/src/tools/auto-cover/cover.ts} */
-class ToolCover() {
+class ToolCover {
     get bonus():  0 | 1 | 2 | 4
     get level():  "none" | "lesser" | "standard" | "greater" | "greater-prone"
     get type():  "wall" | "creature" | "effect" | "overriden"
+}
+
+/** full details {@link https://github.com/reonZ/pf2e-toolbelt/blob/master/src/tools/_shared/canvas/vector.ts} */
+class Vector {
+    get x(): number
+    get y(): number
+    get z(): number
 }
 ```
