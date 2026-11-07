@@ -103,7 +103,7 @@ game.toolbelt?.api.autoCover =  {
        debug?: boolean
    ) => ToolCover,
    getWallLevel: (wall: WallDocument) => WallLevel,
-   getWallMode: (wall: WallDocument) => WallMode,
+   getWallMode: (wall: WallDocument) => "none" | "move" | "normal",
    testCreaturesCover: (
        origin: TokenDocumentPF2e,
        target: TokenDocumentPF2e,
@@ -125,7 +125,7 @@ type TestWallCollisionOptions = {
 type TestCreaturesCoverOptions = {
     context?: CheckCheckContext;
     debug?: boolean;
-    mode?: CreatureMode;
+    mode?: "any" | "opposite";
     sideScale?: number;
     skipDead?: boolean;
     skipProne?: boolean;
@@ -147,8 +147,6 @@ type WallCollision = BaseCollision & {
 }
 
 type WallLevel = "lesser" | "standard" | "greater"
-
-type WallMode = "none" | "move" | "normal"
 
 /** full details {@link https://github.com/reonZ/pf2e-toolbelt/blob/master/src/tools/auto-cover/cover.ts} */
 class ToolCover {
