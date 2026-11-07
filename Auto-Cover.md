@@ -131,6 +131,10 @@ type WallCollision = BaseCollision & {
     level: WallLevel;
 }
 
+type WallLevel = "lesser" | "standard" | "greater"
+
+type WallMode = "none" | "move" | "normal"
+
 /** full details {@link https://github.com/reonZ/pf2e-toolbelt/blob/master/src/tools/auto-cover/cover.ts} */
 class ToolCover() {
     get bonus():  0 | 1 | 2 | 4
