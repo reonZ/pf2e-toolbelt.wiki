@@ -81,3 +81,60 @@ Should dead creatures not provide cover.
 ## [Creature] Skip Prone 🌎 ✅
 
 Should prone creatures not provide cover.
+
+# API
+
+```javascript
+game.toolbelt?.api.autoCover =  {
+   calculateCover: (
+       origin: TokenDocumentPF2e,
+       target: TokenDocumentPF2e,
+       options?: { context?: CheckCheckContext; debug?: boolean; }
+   ) => ToolCover,
+   calculateCreatureCover: (
+       origin: TokenDocumentPF2e,
+       target: TokenDocumentPF2e,
+       context?: CheckCheckContext,
+       debug?: boolean
+   ) => ToolCover,
+   calculateWallCover: (
+       origin: TokenDocumentPF2e,
+       target: TokenDocumentPF2e,
+       debug?: boolean
+   ) => ToolCover,
+   getWallLevel: (wall: WallDocument) => WallLevel,
+   getWallMode: (wall: WallDocument) => WallMode,
+   testCreaturesCover: (
+       origin: TokenDocumentPF2e,
+       target: TokenDocumentPF2e,
+       options?: TestCreaturesCoverOptions
+   ) => { collisions: CreatureCollisions; level: CreatureLevel; } | undefined,
+   testWallsCollisions: (
+       origin: TokenDocumentPF2e,
+       target: TokenDocumentPF2e,
+       options?: TestWallCollisionOptions
+   ) => WallCollision | undefined,
+}
+
+type BaseCollision = {
+    intersects: Vector[];
+    range: [number, number];
+    rays: [Vector, Vector][];
+    triangle: Triangle;
+}
+
+type CreatureCollisions = BaseCollision[] & {
+    token: TokenDocumentPF2e;
+}
+
+type WallCollision = BaseCollision & {
+    level: WallLevel;
+}
+
+/** full details {@link https://github.com/reonZ/pf2e-toolbelt/blob/master/src/tools/auto-cover/cover.ts} */
+class ToolCover() {
+    get bonus():  0 | 1 | 2 | 4
+    get level():  "none" | "lesser" | "standard" | "greater" | "greater-prone"
+    get type():  "wall" | "creature" | "effect" | "overriden"
+}
+```
